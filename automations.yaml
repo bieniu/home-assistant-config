@@ -73,9 +73,11 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.zmywarka_kuchnia
-    from: 'on'
-    to: 'off'
+    - binary_sensor.kuchnia_zmywarka
+    from:
+    - 'on'
+    to:
+    - 'off'
     for:
       minutes: 1
     trigger: state
@@ -128,13 +130,19 @@
     from: 'off'
     to: 'on'
     trigger: state
-  - entity_id: binary_sensor.wyciek_wody_w_kuchni
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.kuchnia_czujnik_wycieku_wody_wyciek_wody
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
-  - entity_id: binary_sensor.lazienka_czujnik_zalania_wyciek_wody_pod_umywalka
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.lazienka_czujnik_wycieku_wody_wyciek_wody_pod_umywalka
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   actions:
   - parallel:
@@ -178,24 +186,26 @@
   triggers:
   - entity_id:
     - binary_sensor.shelly_plus_plug_s_2ffb28_overpower
-    - binary_sensor.shelly_plus_plug_s_d00c84_overpower
-    - binary_sensor.shelly_plus_1pm_948ff8_overpower
-    - binary_sensor.shelly_plus_1pm_b22864_overpower
+    - binary_sensor.kuchnia_zmywarka_przeciazenie
+    - binary_sensor.pokoj_goscinny_oswietlenie_przeciazenie
+    - binary_sensor.korytarz_oswietlenie_przeciazenie
     - binary_sensor.shelly_1pm_mini_gen3_411170_overpowering
-    - binary_sensor.shelly_plus_1pm_9d35dc_overpowering
+    - binary_sensor.pracownia_oswietlenie_przeciazenie
     - binary_sensor.oswietlenie_lozka_w_sypialni_przeciazenie
     - binary_sensor.oswietlenie_sypialni_przeciazenie
     - binary_sensor.oswietlenie_lazienki_przeciazenie
     - binary_sensor.oswietlenie_garderoby_przeciazenie
-    - binary_sensor.shelly_pro_1pm_80e0c0_overpower
+    - binary_sensor.przedpokoj_ledy_przeciazenie
     - binary_sensor.oswietlenie_pralnia_przeciazenie
-    - binary_sensor.oswietlenie_gabinet_przeciazenie
-    - binary_sensor.oswietlenie_toaleta_przeciazenie
+    - binary_sensor.gabinet_oswietlenie_przeciazenie
+    - binary_sensor.toaleta_oswietlenie_przeciazenie
     - binary_sensor.oswietlenie_antek_przeciazenie
-    - binary_sensor.ledy_w_salonie_przeciazenie
-    - binary_sensor.wentylator_i_oswietlenie_w_salonie_przeciazenie
-    from: 'off'
-    to: 'on'
+    - binary_sensor.salon_ledy_przeciazenie
+    - binary_sensor.salon_wentylator_i_oswietlenie_przeciazenie
+    from:
+    - 'off'
+    to:
+    - 'on'
     for:
       minutes: 1
     trigger: state
@@ -217,24 +227,26 @@
   triggers:
   - entity_id:
     - binary_sensor.shelly_plus_plug_s_2ffb28_overtemperature
-    - binary_sensor.shelly_plus_plug_s_d00c84_overtemperature
-    - binary_sensor.shelly_plus_1pm_948ff8_overtemperature
-    - binary_sensor.shelly_plus_1pm_b22864_overtemperature
+    - binary_sensor.kuchnia_zmywarka_przegrzanie
+    - binary_sensor.pokoj_goscinny_oswietlenie_przegrzanie
+    - binary_sensor.korytarz_oswietlenie_przegrzanie
     - binary_sensor.shelly_1pm_mini_gen3_411170_overheating
-    - binary_sensor.shelly_plus_1pm_9d35dc_overheating
+    - binary_sensor.pracownia_oswietlenie_przegrzanie
     - binary_sensor.oswietlenie_lozka_w_sypialni_przegrzewanie
     - binary_sensor.oswietlenie_sypialni_przegrzewanie
     - binary_sensor.oswietlenie_garderoby_przegrzewanie
-    - binary_sensor.shelly_pro_1pm_80e0c0_overtemperature
+    - binary_sensor.przedpokoj_ledy_przegrzanie
     - binary_sensor.oswietlenie_pralnia_przegrzewanie
-    - binary_sensor.oswietlenie_gabinet_przegrzewanie
-    - binary_sensor.oswietlenie_toaleta_przegrzewanie
+    - binary_sensor.gabinet_oswietlenie_przegrzanie
+    - binary_sensor.toaleta_oswietlenie_przegrzanie
     - binary_sensor.oswietlenie_antek_przegrzewanie
-    - binary_sensor.ledy_w_salonie_przegrzewanie
-    - binary_sensor.wentylator_i_oswietlenie_w_salonie_przegrzewanie
+    - binary_sensor.salon_ledy_przegrzewanie
+    - binary_sensor.salon_wentylator_i_oswietlenie_przegrzewanie
     - binary_sensor.oswietlenie_lazienki_przegrzewanie
-    from: 'off'
-    to: 'on'
+    from:
+    - 'off'
+    to:
+    - 'on'
     for:
       minutes: 1
     trigger: state
@@ -255,21 +267,23 @@
   triggers:
   - entity_id:
     - binary_sensor.motion_antek
-    - binary_sensor.motion_antresola
-    - binary_sensor.motion_gabinet
-    - binary_sensor.motion_goscinny
-    - binary_sensor.ruch_korytarz
-    - binary_sensor.shelly_motion_2_08a4e9_ruch
+    - binary_sensor.antresola_czujnik_ruchu_ruch
+    - binary_sensor.gabinet_czujnik_ruchu_ruch
+    - binary_sensor.pokoj_goscinny_czujnik_ruchu_ruch
+    - binary_sensor.korytarz_czujnik_ruchu_ruch
+    - binary_sensor.kuchnia_czujnik_ruchu_ruch
     - binary_sensor.ruch_w_lazience
-    - binary_sensor.motion_pracownia
-    - binary_sensor.motion_przedpokoj
-    - binary_sensor.motion_salon
-    - binary_sensor.motion_schody
+    - binary_sensor.pracownia_czujnik_ruchu_ruch
+    - binary_sensor.przedpokoj_czujnik_ruchu_ruch
+    - binary_sensor.salon_ruch
+    - binary_sensor.schody_czujnik_ruchu_ruch
     - binary_sensor.motion_sypialnia
-    - binary_sensor.motion_toaleta
+    - binary_sensor.toaleta_czujnik_ruchu_ruch
     - binary_sensor.motion_pralnia
-    from: 'off'
-    to: 'on'
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
@@ -293,7 +307,7 @@
     - data:
         filename: /media/salon/{{ snapshot_name }}
       target:
-        entity_id: camera.salon
+        entity_id: camera.salon_kamera
       action: camera.snapshot
   - data:
       title: Wykryto ruch w pustym mieszkaniu
@@ -313,17 +327,19 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.balcony_door_pracownia
+    - binary_sensor.pracownia_czujnik_okna_drzwi_balkonowe
     - binary_sensor.balcony_door_sypialnia
     - binary_sensor.window_antek
-    - binary_sensor.window_gabinet
-    - binary_sensor.window_goscinny
-    - binary_sensor.window_kuchnia
+    - binary_sensor.gabinet_czujnik_okna_okno
+    - binary_sensor.pokoj_goscinny_czujnik_okna_okno
+    - binary_sensor.kuchnia_czujnik_okna_okno
     - binary_sensor.window_sypialnia
-    - binary_sensor.windows_antresola
-    - binary_sensor.windows_salon
-    from: 'off'
-    to: 'on'
+    - binary_sensor.antresola_okna
+    - binary_sensor.salon_okna
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
@@ -353,8 +369,9 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: binary_sensor.balcony_door_pracownia
-    state: 'on'
+    entity_id: binary_sensor.pracownia_czujnik_okna_drzwi_balkonowe
+    state:
+    - 'on'
   actions:
   - data:
       title: Otwarte drzwi balkonowe
@@ -374,9 +391,12 @@
   alias: Wyciek gazu w kuchni
   description: ''
   triggers:
-  - entity_id: binary_sensor.gas_leak_kuchnia
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.kuchnia_czujnik_gazu_wyciek_gazu
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   actions:
   - parallel:
@@ -461,11 +481,12 @@
     - condition: or
       conditions:
       - condition: state
-        entity_id: binary_sensor.windows_antresola
+        entity_id: binary_sensor.antresola_okna
         state: 'on'
       - condition: state
-        entity_id: binary_sensor.window_gabinet
-        state: 'on'
+        entity_id: binary_sensor.gabinet_czujnik_okna_okno
+        state:
+        - 'on'
       - condition: state
         entity_id: binary_sensor.window_antek
         state: 'on'
@@ -508,7 +529,7 @@
     - target:
         entity_id:
         - light.leds_schody
-        - light.lampki_dekoracyjne_w_pokoju_antka
+        - light.pokoj_antka_lampki_dekoracyjne
       data: {}
       action: light.turn_on
 - id: heating_day
@@ -531,8 +552,8 @@
     entity_id: binary_sensor.windows
     state: 'off'
   actions:
-  - data: {}
-    action: script.heating_day
+  - action: script.heating_day
+    data: {}
 - id: heating_night
   alias: Tryb nocny ogrzewania
   description: ''
@@ -559,19 +580,25 @@
   alias: Wyłącz wentylator w salonie na noc
   description: ''
   triggers:
-  - entity_id: light.ceiling_salon
-    to: 'off'
+  - entity_id:
+    - light.salon_oswietlenie
+    to:
+    - 'off'
     trigger: state
   conditions:
   - condition: state
-    entity_id: fan.ceiling_salon
-    state: 'on'
+    entity_id: fan.salon_wentylator
+    state:
+    - 'on'
   - condition: state
-    entity_id: media_player.philips_65oled707
-    state: 'off'
+    entity_id: media_player.salon_telewizor
+    state:
+    - 'off'
   actions:
-  - entity_id: fan.ceiling_salon
-    action: fan.turn_off
+  - action: fan.turn_off
+    data: {}
+    target:
+      entity_id: fan.salon_wentylator
 - id: heating_away_mode
   alias: Tryb "poza domem" ogrzewania
   description: ''
@@ -633,8 +660,10 @@
       seconds: 0
     trigger: state
   actions:
-  - entity_id: fan.oczyszczacz_powietrza_salon
-    action: fan.turn_off
+  - action: fan.turn_off
+    data: {}
+    target:
+      entity_id: fan.salon_oczyszczacz_powietrza
   - condition: state
     entity_id: input_boolean.heating_season
     state: 'on'
@@ -671,11 +700,12 @@
     entity_id: binary_sensor.windows
     state: 'off'
   actions:
-  - entity_id: fan.oczyszczacz_powietrza_salon
-    data:
-      percentage: "{% if states('sensor.xiaomi_mi_air_purifier_3h_pm2_5') | int(0)
-        > 100 %}\n  66\n{% else %}\n  33\n{% endif %}"
+  - data:
+      percentage: "{% if states('sensor.salon_monitor_jakosci_powietrza_pm2_5') |
+        int(0) > 100 %}\n  66\n{% else %}\n  33\n{% endif %}"
     action: fan.turn_on
+    target:
+      entity_id: fan.salon_oczyszczacz_powietrza
 - id: air_quality_turn_off_air_purifier
   alias: Zakończenie oczyszczania powietrza w salonie
   description: ''
@@ -687,8 +717,10 @@
       minutes: 2
     trigger: numeric_state
   actions:
-  - entity_id: fan.oczyszczacz_powietrza_salon
-    action: fan.turn_off
+  - action: fan.turn_off
+    data: {}
+    target:
+      entity_id: fan.salon_oczyszczacz_powietrza
 - id: air_quality_air_purifier_switch_fan_level_to_2
   alias: Zmiana prędkości oczyszczacza na 2
   description: ''
@@ -701,7 +733,7 @@
     trigger: numeric_state
   conditions:
   - condition: numeric_state
-    entity_id: fan.oczyszczacz_powietrza_salon
+    entity_id: fan.salon_oczyszczacz_powietrza
     below: 66
     attribute: percentage
   actions:
@@ -710,7 +742,7 @@
     data:
       percentage: 66
     target:
-      entity_id: fan.oczyszczacz_powietrza_salon
+      entity_id: fan.salon_oczyszczacz_powietrza
 - id: air_quality_air_purifier_switch_fan_level_to_1
   alias: Zmiana prędkości oczyszczacza na 1
   description: ''
@@ -723,7 +755,7 @@
     trigger: numeric_state
   conditions:
   - condition: numeric_state
-    entity_id: fan.oczyszczacz_powietrza_salon
+    entity_id: fan.salon_oczyszczacz_powietrza
     above: 33
     attribute: percentage
   actions:
@@ -732,7 +764,7 @@
     data:
       percentage: 33
     target:
-      entity_id: fan.oczyszczacz_powietrza_salon
+      entity_id: fan.salon_oczyszczacz_powietrza
 - id: heating_airing_begin
   alias: Początek przewietrzania
   description: ''
@@ -837,8 +869,8 @@
   actions:
   - target:
       entity_id:
-      - light.drzewko_antek
-      - light.lampki_dekoracyjne_w_pokoju_antka
+      - light.pokoj_antka_drzewko
+      - light.pokoj_antka_lampki_dekoracyjne
     data: {}
     action: light.turn_on
 - id: light_turn_off_when_away_mode
@@ -856,67 +888,50 @@
   alias: Wyłącz urządzenia w salonie gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_salon
+  - entity_id: binary_sensor.salon_ruch
     to: 'off'
     for:
       minutes: '{{ states(''input_number.no_motion_time'') | int }}'
     trigger: state
   conditions:
   - condition: state
-    entity_id: media_player.philips_65oled707
-    state: 'off'
+    entity_id: media_player.salon_telewizor
+    state:
+    - 'off'
   - condition: or
     conditions:
     - condition: state
-      entity_id: light.ceiling_salon
-      state: 'on'
+      entity_id: light.salon_oswietlenie
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.ledy_w_salonie
-      state: 'on'
+      entity_id: light.salon_ledy
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.lampa_w_salonie
-      state: 'on'
+      entity_id: light.salon_lampa
+      state:
+      - 'on'
     - condition: state
-      entity_id: fan.ceiling_salon
-      state: 'on'
+      entity_id: fan.salon_wentylator
+      state:
+      - 'on'
   - condition: time
     before: 07:00:00
   actions:
   - target:
       entity_id:
-      - light.ceiling_salon
-      - fan.ceiling_salon
-      - light.ledy_w_salonie
-      - light.lampa_w_salonie
+      - light.salon_ledy
+      - light.salon_oswietlenie
+      - light.salon_lampa
+      - fan.salon_wentylator
     data: {}
     action: homeassistant.turn_off
-- id: light_scene_salon_auto_when_bulbs_turn_on
-  alias: Aktywuj w salonie scenę oświetlenie automatyczne
-  description: ''
-  triggers:
-  - entity_id:
-    - light.ceiling_salon
-    to: 'on'
-    from: 'off'
-    trigger: state
-  conditions:
-  - condition: not
-    conditions:
-    - condition: state
-      state: playing
-      entity_id: media_player.playstation_5
-  actions:
-  - data:
-      transition: 5
-    target:
-      entity_id:
-      - scene.light_salon_auto
-    action: scene.turn_on
 - id: light_toggle_salon_bulbs
   alias: Włącz/wyłącz oświetlenie w salonie
   description: ''
   triggers:
-  - device_id: 142c0c74f511cb5af11fa1d33e6437f7
+  - device_id: 24561c105715de40bf1daa9e34b389b1
     domain: shelly
     type: single_push
     subtype: button1
@@ -924,35 +939,46 @@
   conditions: []
   actions:
   - target:
-      entity_id: light.ceiling_salon
+      entity_id: light.salon_oswietlenie
     data: {}
     action: light.toggle
 - id: light_turn_on_salon_lamp_when_dark_and_motion
   alias: Włącz lampę w salonie gdy pojawi się ruch i jest ciemno
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_salon
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.salon_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   - entity_id:
-    - light.ledy_w_salonie
-    from: 'on'
-    to: 'off'
-    trigger: state
-  - entity_id: light.ceiling_salon
-    from: 'on'
-    to: 'off'
+    - light.salon_ledy
+    from:
+    - 'on'
+    to:
+    - 'off'
     trigger: state
   - entity_id:
-    - media_player.philips_65oled707
-    to: 'off'
-    from: 'on'
+    - light.salon_oswietlenie
+    from:
+    - 'on'
+    to:
+    - 'off'
+    trigger: state
+  - entity_id:
+    - media_player.salon_telewizor
+    to:
+    - 'off'
+    from:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
-    entity_id: binary_sensor.motion_salon
-    state: 'on'
+    entity_id: binary_sensor.salon_ruch
+    state:
+    - 'on'
   - condition: state
     entity_id: input_boolean.light_auto_turn_salon
     state: 'on'
@@ -964,14 +990,17 @@
     entity_id: input_boolean.away_mode
     state: 'off'
   - condition: state
-    entity_id: light.ledy_w_salonie
-    state: 'off'
+    entity_id: light.salon_ledy
+    state:
+    - 'off'
   - condition: state
-    entity_id: light.ceiling_salon
-    state: 'off'
+    entity_id: light.salon_oswietlenie
+    state:
+    - 'off'
   - condition: state
-    entity_id: media_player.philips_65oled707
-    state: 'off'
+    entity_id: media_player.salon_telewizor
+    state:
+    - 'off'
   actions:
   - data:
       brightness_pct: 5
@@ -979,64 +1008,39 @@
       transition: 5
     action: light.turn_on
     target:
-      entity_id: light.lampa_w_salonie
+      entity_id: light.salon_lampa
   - wait_for_trigger:
-    - entity_id: binary_sensor.motion_salon
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.salon_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
     - entity_id:
-      - light.ledy_w_salonie
-      from: 'off'
-      to: 'on'
+      - light.salon_ledy
+      from:
+      - 'off'
+      to:
+      - 'on'
       trigger: state
-    - entity_id: light.ceiling_salon
-      from: 'off'
-      to: 'on'
+    - entity_id:
+      - light.salon_oswietlenie
+      from:
+      - 'off'
+      to:
+      - 'on'
       trigger: state
   - data:
       transition: 5
     action: light.turn_off
     target:
-      entity_id: light.lampa_w_salonie
-- id: light_scene_auto_after_film
-  alias: Aktywuj w salonie scenę oświetlenie automatyczne po wyłączeniu filmu lub
-    gry
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - media_player.playstation_5
-    from: playing
-    to:
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 10
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: light.ledy_w_salonie
-      state: 'on'
-    - condition: state
-      entity_id: light.ceiling_salon
-      state: 'on'
-    - condition: state
-      entity_id: light.lampa_w_salonie
-      state: 'on'
-  actions:
-  - data:
-      transition: 5
-    target:
-      entity_id:
-      - scene.light_salon_auto
-    action: scene.turn_on
+      entity_id: light.salon_lampa
 - id: light_turn_off_toaleta_light_when_no_motion
   alias: Wyłącz oświetlenie w toalecie gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_toaleta
+  - entity_id: binary_sensor.toaleta_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
@@ -1044,11 +1048,12 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: light.oswietlenie_toaleta
-    state: 'on'
+    entity_id: light.toaleta_oswietlenie
+    state:
+    - 'on'
   actions:
   - target:
-      entity_id: light.oswietlenie_toaleta
+      entity_id: light.toaleta_oswietlenie
     data: {}
     action: light.turn_off
 - id: light_turn_off_lazienka_light_when_no_motion
@@ -1081,7 +1086,7 @@
   alias: Wyłącz oświetlenie w kuchni gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.shelly_motion_2_08a4e9_ruch
+  - entity_id: binary_sensor.kuchnia_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
@@ -1089,29 +1094,33 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: light.oswietlenie_kuchni
-    state: 'on'
+    entity_id: light.kuchnia_oswietlenie
+    state:
+    - 'on'
   actions:
   - data: {}
     action: light.turn_off
     target:
-      entity_id: light.oswietlenie_kuchni
+      entity_id: light.kuchnia_oswietlenie
 - id: light_turn_on_antresola_lampt_when_dark_and_motion
   alias: Włącz lampkę na antresoli gdy pojawi się ruch i jest ciemno
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_antresola
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.antresola_czujnik_ruchu_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
     entity_id:
     - input_boolean.away_mode
-    - light.gateway_antresola
+    - light.antresola_bramka_lampka
     state: 'off'
   - condition: numeric_state
-    entity_id: sensor.illumination_antresola
+    entity_id: sensor.antresola_czujnik_ruchu_natezenie_swiatla
     below: 8
   - condition: sun
     after: sunset
@@ -1119,7 +1128,7 @@
     before_offset: +00:10:00
   actions:
   - target:
-      entity_id: light.gateway_antresola
+      entity_id: light.antresola_bramka_lampka
     data:
       brightness: 200
       rgb_color:
@@ -1128,12 +1137,15 @@
       - '{{ (range(0, 255)|random) }}'
     action: light.turn_on
   - wait_for_trigger:
-      entity_id: binary_sensor.motion_antresola
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.antresola_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
-      entity_id: light.gateway_antresola
+      entity_id: light.antresola_bramka_lampka
     data: {}
     action: light.turn_off
 - id: light_turn_on_sypialnia_leds_when_dark_and_motion
@@ -1182,37 +1194,43 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.ruch_korytarz
-    from: 'off'
-    to: 'on'
+    - binary_sensor.korytarz_czujnik_ruchu_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
-    entity_id: light.ceiling_korytarz
-    state: 'off'
+    entity_id: light.korytarz_oswietlenie
+    state:
+    - 'off'
   - condition: sun
     before: sunrise
     after: sunset
     after_offset: 00:10:00
   actions:
   - target:
-      entity_id: light.ceiling_korytarz
+      entity_id: light.korytarz_oswietlenie
     data: {}
     action: light.turn_on
   - wait_for_trigger:
-      entity_id: binary_sensor.ruch_korytarz
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.korytarz_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
-      entity_id: light.ceiling_korytarz
+      entity_id: light.korytarz_oswietlenie
     data: {}
     action: light.turn_off
 - id: light_turn_off_korytarz_lights_when_no_motion
   alias: Wyłącz oświetlenie w korytarzu gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.ruch_korytarz
+  - entity_id: binary_sensor.korytarz_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
@@ -1220,11 +1238,12 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: light.ceiling_korytarz
-    state: 'on'
+    entity_id: light.korytarz_oswietlenie
+    state:
+    - 'on'
   actions:
   - target:
-      entity_id: light.ceiling_korytarz
+      entity_id: light.korytarz_oswietlenie
     data: {}
     action: light.turn_off
 - id: light_toggle_ceiling_antek
@@ -1335,19 +1354,19 @@
   alias: Włącz/wyłącz lampę w gabinecie
   description: ''
   triggers:
-  - platform: device
-    device_id: 5794eabef0db436756c344ac7632d9bd
+  - device_id: 793be6748730e4f0946072f3f068c0e1
     domain: shelly
     type: double_push
     subtype: button1
-  - platform: device
-    device_id: 32d4a414f2347f65f26c23af29853f9d
+    trigger: device
+  - device_id: 32d4a414f2347f65f26c23af29853f9d
     domain: bthome
     type: button_2
     subtype: press
+    trigger: device
   actions:
   - target:
-      entity_id: light.lamp_gabinet
+      entity_id: light.gabinet_lampa
     data: {}
     action: light.toggle
 - id: light_turn_on_gabinet_lamp_when_dark_and_motion
@@ -1363,12 +1382,12 @@
   - condition: state
     entity_id:
     - input_boolean.away_mode
-    - light.oswietlenie_gabinetu
-    - light.lampa_biurkowa_gabinet
-    - light.lamp_gabinet
+    - light.gabinet_oswietlenie
+    - light.gabinet_lampka_biurkowa
+    - light.gabinet_lampa
     state: 'off'
   - condition: numeric_state
-    entity_id: sensor.illumination_gabinet
+    entity_id: sensor.gabinet_czujnik_ruchu_natezenie_swiatla
     below: 8
   - condition: state
     entity_id: input_boolean.light_auto_turn_gabinet
@@ -1379,7 +1398,7 @@
     after: sunset
   actions:
   - target:
-      entity_id: light.lamp_gabinet
+      entity_id: light.gabinet_lampa
     data:
       brightness_pct: 20
       transition: 3
@@ -1391,7 +1410,7 @@
       options:
         behavior: all
   - target:
-      entity_id: light.lamp_gabinet
+      entity_id: light.gabinet_lampa
     data:
       transition: 10
     action: light.turn_off
@@ -1399,7 +1418,7 @@
   alias: Wyłącz oświetlenie w gabinecie gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_gabinet
+  - entity_id: binary_sensor.gabinet_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
@@ -1407,41 +1426,47 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: binary_sensor.dell_latitude_5400_status
-    state: 'off'
+    entity_id: device_tracker.dell_latitude_5400
+    state:
+    - not_home
   - condition: state
     entity_id: binary_sensor.lenovo_thinkpad_t14_status
     state: 'off'
   - condition: or
     conditions:
     - condition: state
-      entity_id: light.oswietlenie_gabinetu
-      state: 'on'
+      entity_id: light.gabinet_oswietlenie
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.lamp_gabinet
-      state: 'on'
+      entity_id: light.gabinet_lampa
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.lampa_biurkowa_gabinet
-      state: 'on'
+      entity_id: light.gabinet_lampka_biurkowa
+      state:
+      - 'on'
   actions:
   - target:
       entity_id:
-      - light.oswietlenie_gabinetu
-      - light.lamp_gabinet
-      - light.lampa_biurkowa_gabinet
+      - light.gabinet_lampa
+      - light.gabinet_lampka_biurkowa
+      - light.gabinet_oswietlenie
     data: {}
     action: light.turn_off
 - id: light_toggle_schody_leds
   alias: Włącz/wyłącz oświetlenie schodów
   description: ''
   triggers:
-  - platform: state
-    entity_id: event.shelly_1l_aacec4_przycisk_2
+  - entity_id:
+    - event.schody_ledy
+    trigger: state
   conditions:
   - condition: state
-    entity_id: event.shelly_1l_aacec4_przycisk_2
+    entity_id: event.schody_ledy
     attribute: event_type
-    state: single_push
+    state:
+    - single_push
   actions:
   - target:
       entity_id: light.leds_schody
@@ -1451,8 +1476,10 @@
   alias: Włącz LEDy na schodach gdy pojawi się ruch i jest ciemno
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_schody
-    to: 'on'
+  - entity_id:
+    - binary_sensor.schody_czujnik_ruchu_ruch
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
@@ -1461,7 +1488,7 @@
     - light.leds_schody
     state: 'off'
   - condition: numeric_state
-    entity_id: sensor.illumination_antresola
+    entity_id: sensor.antresola_czujnik_ruchu_natezenie_swiatla
     below: 9
   - condition: sun
     before: sunrise
@@ -1473,9 +1500,12 @@
     data: {}
     action: light.turn_on
   - wait_for_trigger:
-      entity_id: binary_sensor.motion_schody
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.schody_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
       entity_id: light.leds_schody
@@ -1494,7 +1524,7 @@
   actions:
   - if:
     - condition: state
-      entity_id: media_player.philips_65oled707
+      entity_id: media_player.salon_telewizor
       state:
       - playing
       - 'on'
@@ -1505,12 +1535,12 @@
     - action: light.turn_on
       metadata: {}
       target:
-        entity_id: light.philips_65oled707_ambilight
+        entity_id: light.salon_telewizor_ambilight
       data: {}
   - target:
       entity_id:
       - light.leds_schody
-      - light.bonsai_w_salonie
+      - light.salon_bonsai
     data: {}
     action: light.turn_on
 - id: light_turn_off_schody_leds_on_midnight
@@ -1523,28 +1553,32 @@
   - target:
       entity_id:
       - light.leds_schody
-      - light.bonsai_w_salonie
+      - light.salon_bonsai
     data: {}
     action: light.turn_off
 - id: light_turn_on_goscinny_lamp_when_dark_and_motion
   alias: Włącz lampkę w gościnnym gdy pojawi się ruch i jest ciemno
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_goscinny
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.pokoj_goscinny_czujnik_ruchu_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
     entity_id:
     - input_boolean.away_mode
-    - light.lampka_goscinny
+    - light.pokoj_goscinny_lampka
     state: 'off'
   - condition: state
-    entity_id: light.ceiling_goscinny
-    state: 'off'
+    entity_id: light.pokoj_goscinny_oswietlenie
+    state:
+    - 'off'
   - condition: numeric_state
-    entity_id: sensor.illumination_goscinny
+    entity_id: sensor.pokoj_goscinny_czujnik_ruchu_natezenie_swiatla
     below: 8
   - condition: state
     entity_id: input_boolean.light_auto_turn_goscinny
@@ -1555,16 +1589,19 @@
     before_offset: +00:10:00
   actions:
   - target:
-      entity_id: light.lampka_goscinny
+      entity_id: light.pokoj_goscinny_lampka
     data: {}
     action: light.turn_on
   - wait_for_trigger:
-      entity_id: binary_sensor.motion_goscinny
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.pokoj_goscinny_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
-      entity_id: light.lampka_goscinny
+      entity_id: light.pokoj_goscinny_lampka
     data: {}
     action: light.turn_off
 - id: humidification_set_target_humidity
@@ -1660,12 +1697,12 @@
   alias: Włącz/wyłącz lampę w salonie
   description: ''
   triggers:
-  - device_id: 142c0c74f511cb5af11fa1d33e6437f7
+  - device_id: 24561c105715de40bf1daa9e34b389b1
     domain: shelly
     type: double_push
     subtype: button2
     trigger: device
-  - device_id: 34e5587e2b843466dffee1517ede0da9
+  - device_id: 5aa5b902bac714c4c13fadd65cac4048
     domain: shelly
     type: single_push
     subtype: button1
@@ -1675,7 +1712,7 @@
   - data: {}
     action: light.toggle
     target:
-      entity_id: light.lampa_w_salonie
+      entity_id: light.salon_lampa
   mode: single
 - id: '1658522979417'
   alias: Włącz/wyłącz oświetlenie drzewka u Antka
@@ -1683,45 +1720,46 @@
   triggers:
   - device_id: aabc0c68397757ef0cf5caa56a59d0c8
     domain: zha
-    platform: device
     type: remote_button_double_press
     subtype: remote_button_double_press
-  - platform: device
-    device_id: 7fd5d34776bed25cd216ca70f1a8a45d
+    trigger: device
+  - device_id: 21a28812c84ce575b4a3ff92270a7002
     domain: shelly
     type: double_push
     subtype: button1
-  condition: []
+    trigger: device
+  conditions: []
   actions:
   - data: {}
     target:
-      entity_id: light.drzewko_antek
+      entity_id: light.pokoj_antka_drzewko
     action: light.toggle
   mode: single
 - id: light_turn_off_goscinny_light_when_no_motion
   alias: Wyłącz oświetlenie w pokoju gościnnym gdy nie ma ruchu
   description: ''
   triggers:
-  - platform: state
-    entity_id: binary_sensor.motion_goscinny
+  - entity_id: binary_sensor.pokoj_goscinny_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
       minutes: '{{ states(''input_number.no_motion_time'') | int }}'
+    trigger: state
   conditions:
   - condition: state
-    entity_id: light.ceiling_goscinny
-    state: 'on'
+    entity_id: light.pokoj_goscinny_oswietlenie
+    state:
+    - 'on'
   actions:
   - action: light.turn_off
     target:
-      entity_id: light.ceiling_goscinny
+      entity_id: light.pokoj_goscinny_oswietlenie
     data: {}
 - id: '1670319144056'
   alias: Odtwarzaj/wstrzymaj media w gabinecie
   description: ''
   triggers:
-  - device_id: 5794eabef0db436756c344ac7632d9bd
+  - device_id: 793be6748730e4f0946072f3f068c0e1
     domain: shelly
     type: triple_push
     subtype: button1
@@ -1734,8 +1772,7 @@
   actions:
   - data: {}
     target:
-      entity_id:
-      - media_player.sonos_one
+      entity_id: media_player.gabinet_sonos_one
     action: media_player.media_play_pause
 - id: '1671558014151'
   alias: Rozpoczęcie nawilżania w sypialni
@@ -1894,28 +1931,28 @@
   alias: Włącz/wyłącz oświetlenie w pokoju gościnnym
   description: ''
   triggers:
-  - platform: device
-    device_id: 84783955a9dda947e7b647309a6b15f9
+  - device_id: 35ed17a7d69440bf1ebadc30f1fecfad
     domain: shelly
     type: single_push
     subtype: button1
+    trigger: device
   - device_id: 1f8b076d4a78b00888e90626c7c9a919
     domain: zha
-    platform: device
     type: remote_button_short_press
     subtype: remote_button_short_press
-  condition: []
+    trigger: device
+  conditions: []
   actions:
   - data: {}
     target:
-      entity_id: light.ceiling_goscinny
+      entity_id: light.pokoj_goscinny_oswietlenie
     action: light.toggle
   mode: single
 - id: '1672477395224'
   alias: Włącz/wyłącz lampkę w pokoju gościnnym
   description: ''
   triggers:
-  - device_id: 84783955a9dda947e7b647309a6b15f9
+  - device_id: 35ed17a7d69440bf1ebadc30f1fecfad
     domain: shelly
     type: double_push
     subtype: button1
@@ -1924,7 +1961,7 @@
   actions:
   - data: {}
     target:
-      entity_id: light.lampka_goscinny
+      entity_id: light.pokoj_goscinny_lampka
     action: light.toggle
   mode: single
 - id: '1672489364549'
@@ -1960,10 +1997,10 @@
   - data: {}
     target:
       entity_id:
-      - light.drzewko_antek
       - light.lampa_biurkowa_antek
       - light.lightstrip_antek
-      - light.lampki_dekoracyjne_w_pokoju_antka
+      - light.pokoj_antka_drzewko
+      - light.pokoj_antka_lampki_dekoracyjne
     action: light.turn_off
   mode: single
 - id: '1673781976268'
@@ -2062,12 +2099,13 @@
   - wait_for_trigger:
     - trigger: state
       entity_id:
-      - sensor.shelly_gas_c6811c_wynik_autotestu
-      from: running
+      - button.kuchnia_czujnik_gazu_autotest
+      from:
+      - running
   - action: python_script.notify
     data:
       title: Test czujnika gazu
-      message: 'Wynik testu: {{ states(''sensor.shelly_gas_c6811c_wynik_autotestu'')
+      message: 'Wynik testu: {{ states(''sensor.kuchnia_czujnik_gazu_wynik_autotestu'')
         }}'
       tag: gas-detector
       group: devices
@@ -2136,8 +2174,9 @@
   description: ''
   triggers:
   - entity_id:
-    - light.ceiling_salon
-    to: unavailable
+    - light.salon_oswietlenie
+    to:
+    - unavailable
     for:
       hours: 0
       minutes: 2
@@ -2148,8 +2187,7 @@
   - data: {}
     action: switch.turn_off
     target:
-      entity_id:
-      - switch.wentylator_i_oswietlenie_w_salonie
+      entity_id: switch.salon_wentylator_i_oswietlenie
   - delay:
       hours: 0
       minutes: 0
@@ -2158,29 +2196,7 @@
   - data: {}
     action: switch.turn_on
     target:
-      entity_id: switch.wentylator_i_oswietlenie_w_salonie
-  mode: single
-- id: '1693856668458'
-  alias: Aktywuj w salonie scenę oświetlenie po zmierzchu
-  description: ''
-  triggers:
-  - entity_id:
-    - light.ceiling_salon
-    from: 'off'
-    to: 'on'
-    trigger: state
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      state: playing
-      entity_id: media_player.playstation_5
-  actions:
-  - target:
-      entity_id: scene.light_salon_dusk
-    metadata: {}
-    action: scene.turn_on
-    data: {}
+      entity_id: switch.salon_wentylator_i_oswietlenie
   mode: single
 - id: '1699100330008'
   alias: Edyta wraca do domu
@@ -2216,7 +2232,7 @@
   alias: Wyłącz oświetlenie w pracowni gdy nie ma ruchu
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_pracownia
+  - entity_id: binary_sensor.pracownia_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
@@ -2227,32 +2243,35 @@
     entity_id: binary_sensor.status_hp_elitebook_840_g10
     state: 'off'
   - condition: state
-    entity_id: light.ceiling_pracownia
-    state: 'on'
+    entity_id: light.oswietlenie_pralnia
+    state:
+    - 'on'
   actions:
   - target:
-      entity_id:
-      - light.ceiling_pracownia
+      entity_id: light.oswietlenie_pralnia
     data: {}
     action: light.turn_off
 - id: '1709306186649'
   alias: Włącz LEDy na przedpokoju gdy pojawi się ruch i jest ciemno
   description: ''
   triggers:
-  - entity_id: binary_sensor.motion_przedpokoj
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.przedpokoj_czujnik_ruchu_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
     entity_id:
-    - light.oswietlenie_przedpokoj
-    - light.leds_przedpokoj
-    - light.ceiling_salon
-    - light.ledy_w_salonie
+    - light.przedpokoj_oswietlenie
+    - light.przedpokoj_ledy
+    - light.salon_oswietlenie
+    - light.salon_ledy
     state: 'off'
   - condition: numeric_state
-    entity_id: sensor.illumination_przedpokoj
+    entity_id: sensor.przedpokoj_czujnik_ruchu_natezenie_swiatla
     below: 9
   - condition: sun
     before: sunrise
@@ -2260,16 +2279,19 @@
     after: sunset
   actions:
   - target:
-      entity_id: light.leds_przedpokoj
+      entity_id: light.przedpokoj_ledy
     data: {}
     action: light.turn_on
   - wait_for_trigger:
-      entity_id: binary_sensor.motion_przedpokoj
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.przedpokoj_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
-      entity_id: light.leds_przedpokoj
+      entity_id: light.przedpokoj_ledy
     data: {}
     action: light.turn_off
   mode: single
@@ -2277,30 +2299,33 @@
   alias: Wyłącz oświetlenie w przedpokoju gdy nie ma ruchu
   description: ''
   triggers:
-  - platform: state
-    entity_id: binary_sensor.motion_przedpokoj
+  - entity_id: binary_sensor.przedpokoj_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
       minutes: '{{ states(''input_number.no_motion_time'') | int }}'
+    trigger: state
   conditions:
   - condition: or
     conditions:
     - condition: state
-      entity_id: light.leds_przedpokoj
-      state: 'on'
+      entity_id: light.przedpokoj_ledy
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.oswietlenie_przedpokoj
-      state: 'on'
+      entity_id: light.przedpokoj_oswietlenie
+      state:
+      - 'on'
     - condition: state
-      entity_id: light.ceiling_korytarz
-      state: 'on'
+      entity_id: light.korytarz_oswietlenie
+      state:
+      - 'on'
   actions:
   - target:
       entity_id:
-      - light.leds_przedpokoj
-      - light.oswietlenie_przedpokoj
-      - light.ceiling_korytarz
+      - light.przedpokoj_ledy
+      - light.przedpokoj_oswietlenie
+      - light.korytarz_oswietlenie
     data: {}
     action: light.turn_off
   mode: single
@@ -2321,7 +2346,7 @@
       state: 'off'
     then:
     - target:
-        entity_id: switch.zasilanie_telewizora_goscinny
+        entity_id: switch.pokoj_goscinny_telewizor_zasilanie
       data: {}
       action: switch.turn_off
   - if:
@@ -2332,8 +2357,7 @@
       state: 'on'
     then:
     - target:
-        entity_id:
-        - switch.zasilanie_telewizora_goscinny
+        entity_id: switch.pokoj_goscinny_telewizor_zasilanie
       data: {}
       action: switch.turn_on
   mode: single
@@ -2361,19 +2385,14 @@
           badge: 1
           sound: Warsaw_Haptic.caf
   variables:
-    unavailable_devices: "{% set ignored_entities = [\n  \"light.philips_65oled707_ambilight\",\n
+    unavailable_devices: "{% set ignored_entities = [\n  \"light.salon_telewizor_ambilight\",\n
       \ \"sensor.karmel_codzienny_cel\",\n  \"sensor.karmel_czas_aktywnosci\",\n  \"switch.lokalizator_karmel_brzeczyk\",\n
       \ \"switch.lokalizator_karmel_led\",\n  \"switch.lokalizator_karmel_sledzenie_na_zywo\",\n
       \ \"sensor.luna_codzienny_cel\",\n  \"sensor.luna_czas_aktywnosci\",\n  \"switch.lokalizator_luny_brzeczyk\",\n
       \ \"switch.lokalizator_luny_led\",\n  \"switch.lokalizator_luny_sledzenie_na_zywo\",\n
-      \ \"button.kuchnia_czujnik_dymu_wycisz_alarm\",\n  \"button.antresola_czujnik_dymu_wycisz_alarm\",\n
-      \ \"select.pokoj_antka_echo_plus_drop_in\",\n  \"switch.pokoj_antka_echo_plus_communications\",\n
-      \ \"switch.pokoj_antka_echo_plus_announcements\",\n  \"select.kuchnia_echo_show_drop_in\",\n
-      \ \"switch.kuchnia_echo_show_communications\",\n  \"switch.kuchnia_echo_show_announcements\",\n
-      \ \"select.pracownia_echo_dot_drop_in\",\n  \"switch.pracownia_echo_dot_communications\",\n
-      \ \"switch.pracownia_echo_dot_announcements\",\n] %}\n{% set ignored_devices
-      = [\n  \"Sony KD-55XF8596\"\n] %}\n{% set ns = namespace(seen=[], lines=[])
-      %}\n{% for entity in states\n    | selectattr(\"state\", \"eq\", \"unavailable\")\n
+      \ \"button.kuchnia_czujnik_dymu_wycisz_alarm\",\n  \"button.antresola_czujnik_dymu_wycisz_alarm\",\n]
+      %}\n{% set ignored_devices = [\n  \"Sony KD-55XF8596\"\n] %}\n{% set ns = namespace(seen=[],
+      lines=[]) %}\n{% for entity in states\n    | selectattr(\"state\", \"eq\", \"unavailable\")\n
       \   | rejectattr(\"entity_id\", \"in\", ignored_entities) %}\n\n  {% set device
       = device_name(entity.entity_id) %}\n\n  {% if device\n      and device not in
       ignored_devices\n      and device not in ns.seen %}\n\n    {% set ns.seen =
@@ -2409,22 +2428,22 @@
   alias: Włącz/wyłącz wentylator w gabinecie
   description: ''
   triggers:
-  - platform: device
-    device_id: 5794eabef0db436756c344ac7632d9bd
+  - device_id: 793be6748730e4f0946072f3f068c0e1
     domain: shelly
     type: long_push
     subtype: button1
-  - platform: device
-    device_id: 32d4a414f2347f65f26c23af29853f9d
+    trigger: device
+  - device_id: 32d4a414f2347f65f26c23af29853f9d
     domain: bthome
     type: button_3
     subtype: press
-  condition: []
+    trigger: device
+  conditions: []
   actions:
   - metadata: {}
     data: {}
     target:
-      entity_id: fan.xiaomi_mi_standing_fan_1x
+      entity_id: fan.gabinet_wentylator
     action: fan.toggle
   mode: single
 - id: '1719057451463'
@@ -2454,201 +2473,115 @@
     słońca
   description: ''
   triggers:
-  - entity_id: binary_sensor.shelly_motion_2_08a4e9_ruch
-    from: 'off'
-    to: 'on'
+  - entity_id:
+    - binary_sensor.kuchnia_czujnik_ruchu_ruch
+    from:
+    - 'off'
+    to:
+    - 'on'
     trigger: state
   conditions:
   - condition: state
     entity_id: input_boolean.away_mode
     state: 'off'
   - condition: state
-    entity_id: light.blat_kuchnia
-    state: 'off'
+    entity_id: light.kuchnia_oswietlenie_blatu
+    state:
+    - 'off'
   - condition: sun
     before: sunrise
     after: sunset
   actions:
   - target:
-      entity_id: light.blat_kuchnia
+      entity_id: light.kuchnia_oswietlenie_blatu
     action: light.turn_on
     data: {}
   - wait_for_trigger:
-      entity_id: binary_sensor.shelly_motion_2_08a4e9_ruch
-      from: 'on'
-      to: 'off'
+    - entity_id:
+      - binary_sensor.kuchnia_czujnik_ruchu_ruch
+      from:
+      - 'on'
+      to:
+      - 'off'
       trigger: state
   - target:
-      entity_id: light.blat_kuchnia
+      entity_id: light.kuchnia_oswietlenie_blatu
     action: light.turn_off
     data: {}
-- id: '1728586481244'
-  alias: Raportowanie temperatury do termostatu w salonie
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - sensor.temperatura_salon
-  - trigger: time_pattern
-    minutes: /10
-  conditions:
-  - condition: state
-    entity_id: input_boolean.heating_season
-    state: 'on'
-  - condition: template
-    value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
-      0) > 300 }}'
-  - condition: template
-    value_template: '{{ states("sensor.temperatura_salon") | is_number }}'
-  actions:
-  - action: number.set_value
-    data:
-      value: '{{ states("sensor.temperatura_salon") | float }}'
-    target:
-      entity_id: number.temperatura_zewnetrznego_sensora_salon
-  mode: single
 - id: '1728588099095'
-  alias: Raportowanie temperatury do termostatu w sypialni
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - sensor.temperature_sypialnia
-  - trigger: time_pattern
-    minutes: /10
-  conditions:
-  - condition: state
-    entity_id: input_boolean.heating_season
-    state: 'on'
-  - condition: template
-    value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
-      0) > 300 }}'
-  - condition: template
-    value_template: '{{ states("sensor.temperature_sypialnia") | is_number }}'
-  actions:
-  - action: number.set_value
-    data:
-      value: '{{ states("sensor.temperature_sypialnia") | float }}'
-    target:
-      entity_id: number.temperatura_zewnetrznego_sensora_sypialnia
-  mode: single
-- id: '1728663268346'
-  alias: Raportowanie temperatury do termostatu u Antka
-  description: ''
+  alias: Raportowanie temperatury do termostatów
+  description: Przekazuje temperaturę z czujników pokojowych do termostatów ZHA
   triggers:
   - trigger: state
     entity_id:
     - sensor.temperature_antek
+    - sensor.kuchnia_czujnik_temperatury_temperatura
+    - sensor.pracownia_czujnik_temperatury_temperatura
+    - sensor.salon_czujnik_temperatury_temperatura
+    - sensor.temperature_sypialnia
+    to:
+    id: change
   - trigger: time_pattern
     minutes: /10
+    id: periodic
   conditions:
   - condition: state
     entity_id: input_boolean.heating_season
     state: 'on'
-  - condition: template
-    value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
-      0) > 300 }}'
-  - condition: template
-    value_template: '{{ states("sensor.temperature_antek") | is_number }}'
   actions:
-  - action: number.set_value
-    data:
-      value: '{{ states("sensor.temperature_antek") | float }}'
-    target:
-      entity_id: number.temperatura_zewnetrznego_sensora_antek
-  mode: single
-- id: '1728663344425'
-  alias: Raportowanie temperatury do termostatu w pracowni
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - sensor.temperature_pracownia
-  - trigger: time_pattern
-    minutes: /10
-  conditions:
-  - condition: state
-    entity_id: input_boolean.heating_season
-    state: 'on'
-  - condition: template
-    value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
-      0) > 300 }}'
-  - condition: template
-    value_template: '{{ states("sensor.temperature_pracownia") | is_number }}'
-  actions:
-  - action: number.set_value
-    data:
-      value: '{{ states("sensor.temperature_pracownia") | float }}'
-    target:
-      entity_id: number.temperatura_zewnetrznego_sensora_pracownia
-  mode: single
-- id: '1728663436906'
-  alias: Raportowanie temperatury do termostatu w kuchni
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - sensor.temperature_kuchnia
-  - trigger: time_pattern
-    minutes: /10
-  conditions:
-  - condition: state
-    entity_id: input_boolean.heating_season
-    state: 'on'
-  - condition: template
-    value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
-      0) > 300 }}'
-  - condition: template
-    value_template: '{{ states("sensor.temperature_kuchnia") | is_number }}'
-  actions:
-  - action: number.set_value
-    data:
-      value: '{{ states("sensor.temperature_kuchnia") | float }}'
-    target:
-      entity_id: number.temperatura_zewnetrznego_sensora_kuchnia
-  mode: single
+  - repeat:
+      for_each: '{{ sources }}'
+      sequence:
+      - variables:
+          src: '{{ repeat.item }}'
+          dst: '{{ rooms[repeat.item] }}'
+      - if:
+        - condition: template
+          value_template: "{{ states(src) | is_number and\n   (trigger.id == 'periodic'
+            or\n    (states(src) | float) | round(2) != (states(dst) | float(-999))
+            | round(2)) }}\n"
+        then:
+        - action: number.set_value
+          continue_on_error: true
+          target:
+            entity_id: '{{ dst }}'
+          data:
+            value: '{{ states(src) | float | round(2) }}'
+  variables:
+    rooms:
+      sensor.temperature_antek: number.temperatura_zewnetrznego_sensora_antek
+      sensor.kuchnia_czujnik_temperatury_temperatura: number.kuchnia_grzejnik_temperatura_zewnetrznego_sensora
+      sensor.pracownia_czujnik_temperatury_temperatura: number.pracownia_grzejnik_temperatura_zewnetrznego_sensora
+      sensor.salon_czujnik_temperatury_temperatura: number.salon_grzejnik_temperatura_zewnetrznego_sensora
+      sensor.temperature_sypialnia: number.temperatura_zewnetrznego_sensora_sypialnia
+    sources: '{{ rooms.keys() | list if trigger.id == ''periodic'' else [trigger.entity_id]
+      }}
+
+      '
+  mode: queued
+  max: 10
 - id: '1729346953236'
   alias: Wyłącz oświetlenie blatu w kuchni jak nie ma ruchu
   description: ''
   triggers:
   - trigger: state
     entity_id:
-    - binary_sensor.shelly_motion_2_08a4e9_ruch
+    - binary_sensor.kuchnia_czujnik_ruchu_ruch
     from: 'on'
     to: 'off'
     for:
       minutes: '{{ states(''input_number.no_motion_time'') | int }}'
   conditions:
   - condition: state
-    entity_id: light.blat_kuchnia
-    state: 'on'
+    entity_id: light.kuchnia_oswietlenie_blatu
+    state:
+    - 'on'
   actions:
   - action: light.turn_off
     metadata: {}
     data: {}
     target:
-      entity_id: light.blat_kuchnia
-  mode: single
-- id: '1733758713539'
-  alias: Powiadomienie o braku kalibracji dla Shelly BLU TRV
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - binary_sensor.shelly_blu_trv_7744f8_kalibracja
-    from: 'off'
-    to: 'on'
-  conditions: []
-  actions:
-  - data:
-      title: Brak kalibracji dla Shelly BLU TRV
-      message: Shelly BLU TRV w łazience zgłasza brak kalibracji.
-      tag: blu-trv-calibration
-      group: devices
-      services:
-      - service: notify.mobile_app_iphone_17
-        type: ios
-    action: python_script.notify
+      entity_id: light.kuchnia_oswietlenie_blatu
   mode: single
 - id: '1735983352747'
   alias: Baterie psich trackerów
@@ -2699,12 +2632,19 @@
         }}'
     target:
       entity_id:
-      - climate.grzejnik_gabinet
-      - climate.grzejnik_pracownia
+      - climate.gabinet_grzejnik
+    continue_on_error: true
   - action: climate.set_temperature
     metadata: {}
     data:
-      temperature: 20.5
+      temperature: '{{ states(''input_number.pomieszczenia_pomocnicze_temperatura_dzien'')
+        }}'
+    target:
+      entity_id: climate.pracownia_grzejnik
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 21
     target:
       entity_id: climate.grzejnik_antek
   mode: single
@@ -2714,12 +2654,12 @@
   triggers:
   - trigger: numeric_state
     entity_id:
-    - sensor.srednia_temperatura_zewnetrzna
+    - sensor.na_zewnatrz_stacja_pogodowa_srednia_temperatura
     for:
       hours: 2
       minutes: 0
       seconds: 0
-    above: 8
+    above: 10
   conditions:
   - condition: state
     entity_id: input_boolean.heating_season
@@ -2746,12 +2686,12 @@
   triggers:
   - trigger: numeric_state
     entity_id:
-    - sensor.srednia_temperatura_zewnetrzna
+    - sensor.na_zewnatrz_stacja_pogodowa_srednia_temperatura
     for:
       hours: 2
       minutes: 0
       seconds: 0
-    below: 7
+    below: 9
   conditions:
   - condition: state
     entity_id: input_boolean.heating_season
@@ -2961,22 +2901,24 @@
     value_template: '{{ now().timestamp() - as_timestamp(this.attributes.last_triggered,
       0) > 43200 }}'
   - condition: state
-    entity_id: light.ceiling_salon
-    state: 'off'
+    entity_id: light.salon_oswietlenie
+    state:
+    - 'off'
   - condition: state
-    entity_id: light.ledy_w_salonie
-    state: 'off'
+    entity_id: light.salon_ledy
+    state:
+    - 'off'
   actions:
   - if:
     - condition: state
-      entity_id: binary_sensor.motion_salon
+      entity_id: binary_sensor.salon_ruch
       state:
       - 'off'
     then:
     - wait_for_trigger:
       - trigger: state
         entity_id:
-        - binary_sensor.motion_salon
+        - binary_sensor.salon_ruch
         from: 'off'
         to: 'on'
       timeout:
@@ -2990,17 +2932,19 @@
       entity_id: input_boolean.away_mode
       state: 'off'
     - condition: state
-      entity_id: light.ceiling_salon
-      state: 'off'
+      entity_id: light.salon_oswietlenie
+      state:
+      - 'off'
     - condition: state
-      entity_id: light.ledy_w_salonie
-      state: 'off'
+      entity_id: light.salon_ledy
+      state:
+      - 'off'
   - action: assist_satellite.ask_question
     metadata: {}
     data:
       question: Robi się ciemno, czy chcesz abym włączyła światło w salonie?
       preannounce: true
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
       answers:
       - id: 'yes'
         sentences:
@@ -3024,14 +2968,14 @@
     metadata: {}
     data: {}
     target:
-      entity_id: light.ceiling_salon
+      entity_id: light.salon_oswietlenie
   - action: assist_satellite.announce
     metadata: {}
     data:
       message: Włączono światło w salonie
       preannounce: false
     target:
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
   mode: single
 - id: '1757242351434'
   alias: Zapytaj czy włączyć rano radio w kuchni
@@ -3039,9 +2983,11 @@
   triggers:
   - trigger: state
     entity_id:
-    - binary_sensor.reolink_e1_zoom_osoba
-    from: 'off'
-    to: 'on'
+    - binary_sensor.salon_kamera_osoba
+    from:
+    - 'off'
+    to:
+    - 'on'
   conditions:
   - condition: state
     entity_id: input_boolean.away_mode
@@ -3059,11 +3005,13 @@
     - thu
     - fri
   - condition: state
-    entity_id: binary_sensor.motion_antresola
-    state: 'on'
+    entity_id: binary_sensor.antresola_czujnik_ruchu_ruch
+    state:
+    - 'on'
   - condition: state
-    entity_id: media_player.philips_65oled707
-    state: 'off'
+    entity_id: media_player.salon_telewizor
+    state:
+    - 'off'
   - condition: not
     conditions:
     - condition: state
@@ -3076,7 +3024,7 @@
     data:
       question: Dzień dobry, czy chcesz abym włączyła radio w kuchni?
       preannounce: true
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
       answers:
       - id: 'yes'
         sentences:
@@ -3108,7 +3056,7 @@
       message: Włączono radio w kuchni
       preannounce: false
     target:
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
   mode: single
 - id: '1757246803144'
   alias: Zapytaj czy włączyć rano telewizor
@@ -3116,9 +3064,11 @@
   triggers:
   - trigger: state
     entity_id:
-    - binary_sensor.reolink_e1_zoom_osoba
-    from: 'off'
-    to: 'on'
+    - binary_sensor.salon_kamera_osoba
+    from:
+    - 'off'
+    to:
+    - 'on'
   conditions:
   - condition: state
     entity_id: input_boolean.away_mode
@@ -3133,11 +3083,13 @@
     - sat
     - sun
   - condition: state
-    entity_id: binary_sensor.motion_antresola
-    state: 'on'
+    entity_id: binary_sensor.antresola_czujnik_ruchu_ruch
+    state:
+    - 'on'
   - condition: state
-    entity_id: media_player.philips_65oled707
-    state: 'off'
+    entity_id: media_player.salon_telewizor
+    state:
+    - 'off'
   - condition: not
     conditions:
     - condition: state
@@ -3150,7 +3102,7 @@
     data:
       question: Dzień dobry, czy chcesz abym włączyła telewizor?
       preannounce: true
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
       answers:
       - id: 'yes'
         sentences:
@@ -3180,7 +3132,7 @@
       message: Włączono telewizor w salonie
       preannounce: false
     target:
-      entity_id: assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      entity_id: assist_satellite.salon_asystent_glosowy
   mode: single
 - id: '1758390029824'
   alias: 'Wycisz Sonos Arc gdy Assist słucha '
@@ -3188,35 +3140,37 @@
   triggers:
   - trigger: state
     entity_id:
-    - assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
-    to: listening
+    - assist_satellite.salon_asystent_glosowy
+    to:
+    - listening
   conditions:
   - condition: state
-    entity_id: media_player.sonos_arc
-    state: playing
+    entity_id: number.salon_sonos_arc_balans
+    state:
+    - playing
   actions:
   - action: media_player.volume_mute
     metadata: {}
     data:
       is_volume_muted: true
     target:
-      entity_id: media_player.sonos_arc
+      entity_id: media_player.salon_sonos_arc
   - wait_for_trigger:
     - trigger: state
       entity_id:
-      - assist_satellite.home_assistant_voice_0a30ff_urzadzenie_asystenta_glosowego
+      - assist_satellite.salon_asystent_glosowy
   - action: media_player.volume_mute
     metadata: {}
     data:
       is_volume_muted: false
     target:
-      entity_id: media_player.sonos_arc
+      entity_id: media_player.salon_sonos_arc
   mode: single
 - id: '1764581406636'
   alias: Włącz/wyłącz oświetlenie w gabinecie
   description: ''
   triggers:
-  - device_id: 5794eabef0db436756c344ac7632d9bd
+  - device_id: 793be6748730e4f0946072f3f068c0e1
     domain: shelly
     type: single_push
     subtype: button1
@@ -3232,7 +3186,7 @@
     metadata: {}
     data: {}
     target:
-      entity_id: light.oswietlenie_gabinetu
+      entity_id: light.gabinet_oswietlenie
   mode: single
 - id: '1772988532197'
   alias: Wyłącz ambilight w dzień
@@ -3240,7 +3194,7 @@
   triggers:
   - trigger: state
     entity_id:
-    - media_player.philips_65oled707
+    - media_player.salon_telewizor
     from:
     - 'off'
     to:
@@ -3260,11 +3214,11 @@
   - condition: state
     state:
     - 'on'
-    entity_id: light.philips_65oled707_ambilight
+    entity_id: light.salon_telewizor_ambilight
   - action: light.turn_off
     metadata: {}
     target:
-      entity_id: light.philips_65oled707_ambilight
+      entity_id: light.salon_telewizor_ambilight
     data: {}
   mode: single
 - id: '1772988607190'
@@ -3273,7 +3227,7 @@
   triggers:
   - trigger: state
     entity_id:
-    - media_player.philips_65oled707
+    - media_player.salon_telewizor
     from:
     - 'off'
     to:
@@ -3293,11 +3247,11 @@
   - condition: state
     state:
     - 'off'
-    entity_id: light.philips_65oled707_ambilight
+    entity_id: light.salon_telewizor_ambilight
   - action: light.turn_on
     metadata: {}
     target:
-      entity_id: light.philips_65oled707_ambilight
+      entity_id: light.salon_telewizor_ambilight
     data:
       effect: 'FOLLOW_VIDEO: NATURAL'
   mode: single
@@ -3311,11 +3265,11 @@
     - sensor.dom_prawdopodobienstwo_opadow
     - sensor.lowicz_pyl_zawieszony_pm1
     - sensor.lowicz_temperatura_odczuwalna
-    - sensor.nettigo_air_monitor_cisnienie
-    - sensor.nettigo_air_monitor_pm10
-    - sensor.nettigo_air_monitor_pm25
-    - sensor.nettigo_air_monitor_temperatura
-    - sensor.nettigo_air_monitor_wilgotnosc
+    - sensor.na_zewnatrz_stacja_pogodowa_cisnienie
+    - sensor.na_zewnatrz_stacja_pogodowa_pyl_zawieszony_pm10
+    - sensor.na_zewnatrz_stacja_pogodowa_pyl_zawieszony_pm2_5
+    - sensor.na_zewnatrz_stacja_pogodowa_temperatura
+    - sensor.na_zewnatrz_stacja_pogodowa_wilgotnosc
     id: numerical
   - trigger: state
     entity_id:
@@ -3323,7 +3277,7 @@
     id: condition
   - trigger: state
     entity_id:
-    - sensor.jakosc_powietrza_zewnetrznego
+    - sensor.na_zewnatrz_stacja_pogodowa_jakosc_powietrza
     id: text
   - trigger: state
     entity_id:
@@ -3346,13 +3300,13 @@
         sensor.dom_prawdopodobienstwo_opadow: precipitation_probability
         sensor.lowicz_pyl_zawieszony_pm1: pm1
         sensor.lowicz_temperatura_odczuwalna: apparent_temperature
-        sensor.nettigo_air_monitor_cisnienie: pressure
-        sensor.nettigo_air_monitor_pm10: pm10
-        sensor.nettigo_air_monitor_pm25: pm25
-        sensor.nettigo_air_monitor_temperatura: temperature
-        sensor.nettigo_air_monitor_wilgotnosc: humidity
+        sensor.na_zewnatrz_stacja_pogodowa_cisnienie: pressure
+        sensor.na_zewnatrz_stacja_pogodowa_pyl_zawieszony_pm10: pm10
+        sensor.na_zewnatrz_stacja_pogodowa_pyl_zawieszony_pm2_5: pm25
+        sensor.na_zewnatrz_stacja_pogodowa_temperatura: temperature
+        sensor.na_zewnatrz_stacja_pogodowa_wilgotnosc: humidity
       entities_text:
-        sensor.jakosc_powietrza_zewnetrznego: air_quality
+        sensor.na_zewnatrz_stacja_pogodowa_jakosc_powietrza: air_quality
         sun.sun: sun
       entities_alert:
         sensor.lowicz_alert_pogodowy: alerts
@@ -3574,14 +3528,14 @@
   actions:
   - if:
     - condition: state
-      entity_id: binary_sensor.motion_salon
+      entity_id: binary_sensor.salon_ruch
       state:
       - 'off'
     then:
     - wait_for_trigger:
       - trigger: state
         entity_id:
-        - binary_sensor.motion_salon
+        - binary_sensor.salon_ruch
         from:
         - 'off'
         to:
@@ -3597,7 +3551,7 @@
       entity_id: tts.home_assistant_cloud
     data:
       cache: true
-      media_player_entity_id: media_player.home_assistant_voice_0a30ff_odtwarzacz_mediow
+      media_player_entity_id: media_player.salon_asystent_glosowy
       message: Przypominam o nakarmieniu kotów
       language: pl-PL
   mode: single
@@ -3684,7 +3638,7 @@
   - id: gabinet
     trigger: air_quality.co2_crossed_threshold
     target:
-      entity_id: sensor.wemos_lolin32_8cbf7c_dwutlenek_wegla
+      entity_id: sensor.gabinet_czujnik_dwutlenku_wegla_dwutlenek_wegla
     options:
       behavior: each
       for:
@@ -3695,7 +3649,7 @@
         type: above
         value:
           active_choice: number
-          number: 1000
+          number: 1100
   - id: salon
     trigger: air_quality.co2_crossed_threshold
     target:
@@ -3710,14 +3664,20 @@
         type: above
         value:
           active_choice: number
-          number: 1000
+          number: 1100
   conditions:
   - condition: state
     entity_id: input_boolean.away_mode
     state: 'off'
+  - condition: state
+    entity_id: sensor.na_zewnatrz_stacja_pogodowa_poziom_caqi
+    state:
+    - very_low
+    - low
   actions:
   - wait_template: '{{ is_state(room.motion, ''on'') }}'
     timeout: 01:00:00
+    continue_on_timeout: false
   - action: tts.speak
     target:
       entity_id: tts.home_assistant_cloud
@@ -3730,11 +3690,11 @@
   variables:
     rooms:
       gabinet:
-        motion: binary_sensor.motion_gabinet
-        player: media_player.sonos_one
+        motion: binary_sensor.gabinet_czujnik_ruchu_ruch
+        player: media_player.gabinet_sonos_one
       salon:
-        motion: binary_sensor.motion_salon
-        player: media_player.home_assistant_voice_0a30ff_odtwarzacz_mediow
+        motion: binary_sensor.salon_ruch
+        player: media_player.salon_asystent_glosowy
     room: '{{ rooms[trigger.id] }}'
   mode: parallel
   max: 2
@@ -3745,8 +3705,10 @@
     TV i wysyła z pilota Confirm.
   triggers:
   - trigger: state
-    entity_id: media_player.philips_65oled707
-    to: 'on'
+    entity_id:
+    - media_player.salon_telewizor
+    to:
+    - 'on'
     not_from:
     - unknown
     - unavailable
@@ -3760,7 +3722,7 @@
       seconds: 3
   - action: remote.send_command
     target:
-      entity_id: remote.philips_65oled707
+      entity_id: remote.salon_telewizor_remote
     data:
       command: Confirm
   mode: single

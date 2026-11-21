@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "Wemos Lolin32 [8CBF7C]"
+  device_name: "Czujnik dwutlenku węgla"
   host_name: "wemos-lolin32-8cbf7c"
 
 esphome:
@@ -86,8 +86,9 @@ sensor:
     update_interval: 300s
 
   - platform: uptime
-    name: "Ostatni restart"
+    name: "Czas pracy"
     type: "timestamp"
+    device_class: "uptime"
     entity_category: "diagnostic"
 
   - platform: wifi_signal

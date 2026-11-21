@@ -30,7 +30,7 @@
 - id: '1693379770188'
   name: Oświetlenie po zmierzchu w salonie
   entities:
-    light.ceiling_salon:
+    light.salon_oswietlenie:
       min_color_temp_kelvin: 1700
       max_color_temp_kelvin: 6500
       min_mireds: 153
@@ -111,7 +111,7 @@
       icon: mdi:theme-light-dark
       friendly_name: 'Adaptive Lighting: salon'
       state: 'on'
-    light.lampa_w_salonie:
+    light.salon_lampa:
       min_color_temp_kelvin: 2700
       max_color_temp_kelvin: 6500
       min_mireds: 153
@@ -130,7 +130,7 @@
       supported_features: 32
       icon: mdi:floor-lamp
       state: 'off'
-    light.ledy_w_salonie:
+    light.salon_ledy:
       supported_color_modes:
       - onoff
       color_mode:

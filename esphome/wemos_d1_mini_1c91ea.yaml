@@ -49,8 +49,9 @@ button:
 
 sensor:
   - platform: uptime
-    name: "Ostatni restart"
+    name: "Czas pracy"
     type: "timestamp"
+    device_class: "uptime"
     entity_category: "diagnostic"
 
   - platform: wifi_signal

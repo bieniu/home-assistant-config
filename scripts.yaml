@@ -4,89 +4,56 @@ devices_away_mode:
     target:
       entity_id:
       - light.oswietlenie_antek
-      - light.oswietlenie_gabinetu
-      - light.ceiling_goscinny
-      - light.ceiling_korytarz
-      - light.oswietlenie_przedpokoj
-      - light.leds_przedpokoj
-      - light.ceiling_salon
-      - light.oswietlenie_toaleta
       - light.lampa_biurkowa_antek
-      - light.lampa_biurkowa_gabinet
-      - light.gateway_antresola
-      - light.lampka_goscinny
-      - light.lamp_gabinet
       - light.leds_schody
       - light.lightstrip_antek
       - light.lightstrip_sypialnia
       - light.table_lamp_sypialnia
-      - light.kinkiet_schody
       - light.oswietlenie_pralnia
-      - light.drzewko_antek
-      - fan.ceiling_salon
-      - fan.xiaomi_mi_standing_fan_1x
       - fan.xiaomi_mi_standing_fan_2
       - humidifier.xiaomi_mi_humidifier_cb1
-      - light.blat_kuchnia
       - light.oswietlenie_lazienki
       - light.oswietlenie_garderoby
       - light.oswietlenie_sypialni
       - light.oswietlenie_lozka_w_sypialni
-      - light.ledy_w_salonie
-      - light.oswietlenie_kuchni
-      - light.lampa_w_salonie
-      - light.lampki_dekoracyjne_w_pokoju_antka
+      - light.lustro_lazienka
+      - light.gabinet_lampa
+      - light.gabinet_lampka_biurkowa
+      - fan.gabinet_wentylator
+      - light.gabinet_oswietlenie
+      - light.przedpokoj_ledy
+      - light.przedpokoj_oswietlenie
+      - light.kuchnia_oswietlenie_blatu
+      - light.kuchnia_oswietlenie
+      - light.salon_ledy
+      - light.salon_oswietlenie
+      - light.salon_lampa
+      - light.salon_bonsai
+      - fan.salon_wentylator
+      - light.toaleta_oswietlenie
+      - light.pokoj_goscinny_oswietlenie
+      - light.pokoj_goscinny_lampka
+      - light.antresola_bramka_lampka
+      - light.antresola_kinkiet
+      - light.korytarz_oswietlenie
+      - light.pokoj_antka_drzewko
+      - light.pokoj_antka_lampki_dekoracyjne
+      - light.pokoj_antka_predkosciomierz
     action: homeassistant.turn_off
-  - if:
-    - condition: or
-      conditions:
-      - condition: state
-        entity_id: media_player.sony_kd_55xf8596
-        state:
-        - 'on'
-      - condition: state
-        entity_id: media_player.sony_kd_55xf8596
-        state:
-        - playing
-      - condition: state
-        entity_id: media_player.sony_kd_55xf8596
-        state:
-        - buffering
-      - condition: state
-        entity_id: media_player.sony_kd_55xf8596
-        state:
-        - paused
-    then:
-    - action: media_player.turn_off
-      metadata: {}
-      data: {}
-      target:
-        entity_id: media_player.sony_kd_55xf8596
-  - if:
-    - condition: or
-      conditions:
-      - condition: state
-        entity_id: media_player.philips_65oled707
-        state:
-        - 'on'
-      - condition: state
-        entity_id: media_player.philips_65oled707
-        state:
-        - playing
-      - condition: state
-        entity_id: media_player.philips_65oled707
-        state:
-        - buffering
-      - condition: state
-        entity_id: media_player.philips_65oled707
-        state:
-        - paused
-    then:
-    - action: media_player.turn_off
-      metadata: {}
-      data: {}
-      target:
-        entity_id: media_player.philips_65oled707
+  - repeat:
+      for_each:
+      - media_player.sony_kd_55xf8596
+      - media_player.salon_telewizor
+      sequence:
+      - if:
+        - condition: template
+          value_template: '{{ is_state(repeat.item, [''on'', ''playing'', ''buffering'',
+            ''paused'']) }}'
+        then:
+        - action: media_player.turn_off
+          target:
+            entity_id: '{{ repeat.item }}'
+          continue_on_error: true
   mode: single
   alias: Poza domem
   icon: mdi:home-export-outline
@@ -95,17 +62,23 @@ heating_day:
   - action: climate.set_temperature
     target:
       entity_id:
-      - climate.grzejnik_kuchnia
-      - climate.grzejnik_salon
-      - climate.grzejnik_gabinet
-      - climate.grzejnik_pracownia
-      - climate.grzejnik_antresola
       - climate.grzejnik_antek
+      - climate.kuchnia_grzejnik
+      - climate.salon_grzejnik
+      - climate.pracownia_grzejnik
+      - climate.antresola_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_day'') }}'
   - action: climate.set_temperature
     target:
-      entity_id: climate.grzejnik_goscinny
+      entity_id:
+      - climate.gabinet_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_day'') }}'
+    continue_on_error: true
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.pokoj_goscinny_grzejnik
     data:
       temperature: '{{ states(''input_number.pomieszczenia_pomocnicze_temperatura_dzien'')
         }}'
@@ -118,17 +91,34 @@ heating_day:
   - action: climate.set_temperature
     target:
       entity_id:
-      - climate.grzejnik_lazienka
-      - climate.drabinka_lazienka
       - climate.toaleta_grzejnik_drabinkowy
     data:
       temperature: '{{ states(''input_number.bathroom_temperature_day'') }}'
-  - action: humidifier.set_mode
-    metadata: {}
-    data:
-      mode: Auto
+    continue_on_error: true
+  - action: climate.set_temperature
     target:
-      entity_id: humidifier.xiaomi_mi_humidifier_cb1
+      entity_id:
+      - climate.lazienka_grzejnik_drabinkowy
+    data:
+      temperature: '{{ states(''input_number.bathroom_temperature_day'') }}'
+    continue_on_error: true
+  - action: climate.set_temperature
+    target:
+      entity_id:
+      - climate.grzejnik_lazienka
+    data:
+      temperature: '{{ states(''input_number.bathroom_temperature_day'') }}'
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.xiaomi_mi_humidifier_cb1_poziom_wody
+      above: 5
+    then:
+    - action: humidifier.set_mode
+      metadata: {}
+      data:
+        mode: Auto
+      target:
+        entity_id: humidifier.xiaomi_mi_humidifier_cb1
   - action: script.humidification_start
     data: {}
   mode: single
@@ -139,17 +129,22 @@ heating_night:
   - action: climate.set_temperature
     target:
       entity_id:
-      - climate.grzejnik_gabinet
-      - climate.grzejnik_pracownia
-      - climate.grzejnik_antresola
-      - climate.grzejnik_kuchnia
-      - climate.grzejnik_salon
-      - climate.grzejnik_antek
+      - climate.kuchnia_grzejnik
+      - climate.salon_grzejnik
+      - climate.pracownia_grzejnik
+      - climate.antresola_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_night'') }}'
   - action: climate.set_temperature
     target:
-      entity_id: climate.grzejnik_goscinny
+      entity_id:
+      - climate.gabinet_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_night'') }}'
+    continue_on_error: true
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.pokoj_goscinny_grzejnik
     data:
       temperature: '{{ states(''input_number.pomieszczenia_pomocnicze_temperatura_noc'')
         }}'
@@ -164,16 +159,33 @@ heating_night:
     target:
       entity_id:
       - climate.grzejnik_lazienka
-      - climate.drabinka_lazienka
+    data:
+      temperature: '{{ states(''input_number.bathroom_temperature_night'') }}'
+  - action: climate.set_temperature
+    target:
+      entity_id:
       - climate.toaleta_grzejnik_drabinkowy
     data:
       temperature: '{{ states(''input_number.bathroom_temperature_night'') }}'
-  - action: humidifier.set_mode
-    metadata: {}
-    data:
-      mode: Silent
+    continue_on_error: true
+  - action: climate.set_temperature
     target:
-      entity_id: humidifier.xiaomi_mi_humidifier_cb1
+      entity_id:
+      - climate.lazienka_grzejnik_drabinkowy
+    data:
+      temperature: '{{ states(''input_number.bathroom_temperature_night'') }}'
+    continue_on_error: true
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.xiaomi_mi_humidifier_cb1_poziom_wody
+      above: 5
+    then:
+    - action: humidifier.set_mode
+      metadata: {}
+      data:
+        mode: Silent
+      target:
+        entity_id: humidifier.xiaomi_mi_humidifier_cb1
   - action: script.humidification_start
     data: {}
   mode: single
@@ -183,20 +195,38 @@ heating_away_mode:
   sequence:
   - target:
       entity_id:
-      - climate.grzejnik_gabinet
-      - climate.grzejnik_kuchnia
-      - climate.grzejnik_salon
       - climate.grzejnik_antek
       - climate.grzejnik_sypialnia
       - climate.grzejnik_lazienka
-      - climate.grzejnik_pracownia
-      - climate.grzejnik_goscinny
-      - climate.grzejnik_antresola
-      - climate.toaleta_grzejnik_drabinkowy
-      - climate.drabinka_lazienka
+      - climate.kuchnia_grzejnik
+      - climate.salon_grzejnik
+      - climate.pracownia_grzejnik
+      - climate.pokoj_goscinny_grzejnik
+      - climate.antresola_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_away'') }}'
     action: climate.set_temperature
+  - target:
+      entity_id:
+      - climate.toaleta_grzejnik_drabinkowy
+    data:
+      temperature: '{{ states(''input_number.temperature_away'') }}'
+    action: climate.set_temperature
+    continue_on_error: true
+  - target:
+      entity_id:
+      - climate.lazienka_grzejnik_drabinkowy
+    data:
+      temperature: '{{ states(''input_number.temperature_away'') }}'
+    action: climate.set_temperature
+    continue_on_error: true
+  - target:
+      entity_id:
+      - climate.gabinet_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_away'') }}'
+    action: climate.set_temperature
+    continue_on_error: true
   - target:
       entity_id:
       - humidifier.xiaomi_mi_humidifier_cb1
@@ -213,8 +243,24 @@ heating_season_end:
       temperature: 4
     target:
       entity_id:
-      - climate.drabinka_lazienka
+      - climate.lazienka_grzejnik_drabinkowy
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 4
+    target:
+      entity_id:
       - climate.toaleta_grzejnik_drabinkowy
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 4
+    target:
+      entity_id:
+      - climate.gabinet_grzejnik
+    continue_on_error: true
   - action: climate.set_temperature
     metadata: {}
     data:
@@ -222,26 +268,25 @@ heating_season_end:
     target:
       entity_id:
       - climate.grzejnik_antek
-      - climate.grzejnik_kuchnia
-      - climate.grzejnik_pracownia
-      - climate.grzejnik_salon
       - climate.grzejnik_sypialnia
+      - climate.kuchnia_grzejnik
+      - climate.salon_grzejnik
+      - climate.pracownia_grzejnik
   - action: climate.set_temperature
     metadata: {}
     data:
       temperature: 7
     target:
       entity_id:
-      - climate.grzejnik_antresola
-      - climate.grzejnik_gabinet
       - climate.grzejnik_lazienka
-      - climate.grzejnik_goscinny
+      - climate.pokoj_goscinny_grzejnik
+      - climate.antresola_grzejnik
   - action: humidifier.turn_off
     target:
       entity_id: humidifier.xiaomi_mi_humidifier_cb1
     data: {}
   mode: single
-  alias: Koniec sezony grzewczego
+  alias: Koniec sezonu grzewczego
   icon: mdi:radiator-off
 heating_airing_begin:
   sequence:
@@ -259,8 +304,24 @@ heating_airing_begin:
       temperature: 4
     target:
       entity_id:
-      - climate.drabinka_lazienka
+      - climate.gabinet_grzejnik
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 4
+    target:
+      entity_id:
       - climate.toaleta_grzejnik_drabinkowy
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 4
+    target:
+      entity_id:
+      - climate.lazienka_grzejnik_drabinkowy
+    continue_on_error: true
   - action: climate.set_temperature
     metadata: {}
     data:
@@ -268,20 +329,19 @@ heating_airing_begin:
     target:
       entity_id:
       - climate.grzejnik_antek
-      - climate.grzejnik_kuchnia
-      - climate.grzejnik_pracownia
-      - climate.grzejnik_salon
       - climate.grzejnik_sypialnia
+      - climate.kuchnia_grzejnik
+      - climate.salon_grzejnik
+      - climate.pracownia_grzejnik
   - action: climate.set_temperature
     metadata: {}
     data:
       temperature: 7
     target:
       entity_id:
-      - climate.grzejnik_antresola
-      - climate.grzejnik_gabinet
       - climate.grzejnik_lazienka
-      - climate.grzejnik_goscinny
+      - climate.pokoj_goscinny_grzejnik
+      - climate.antresola_grzejnik
   - target:
       entity_id:
       - humidifier.xiaomi_mi_humidifier_cb1
@@ -291,51 +351,50 @@ heating_airing_begin:
   alias: Przewietrzanie
   icon: mdi:window-open-variant
 light_turn_on_antek_leds:
+  alias: Włącz LEDy Antka z losowym kolorem
+  icon: mdi:lightbulb-outline
+  mode: single
   sequence:
   - action: light.turn_on
     target:
       entity_id: light.lightstrip_antek
     data:
       brightness: 150
-      rgb_color:
-      - '{{ (range(0, 255)|random) }}'
-      - '{{ (range(0, 255)|random) }}'
-      - '{{ (range(0, 255)|random) }}'
-  mode: single
-  icon: mdi:lightbulb-outline
-  alias: Włącz LEDy Antka z losowym kolorem
+      hs_color:
+      - '{{ range(360) | random }}'
+      - 100
 alexa_goodnight:
   sequence:
-  - target:
-      entity_id:
-      - media_player.sony_kd_55xf8596
-      - fan.ceiling_salon
-      - fan.xiaomi_mi_standing_fan_1x
-      - fan.oczyszczacz_powietrza_salon
-      - light.ceiling_salon
-      - light.lampa_biurkowa_antek
-      - light.lampa_biurkowa_gabinet
-      - light.oswietlenie_gabinetu
-      - light.ceiling_goscinny
-      - light.oswietlenie_toaleta
-      - light.oswietlenie_antek
-      - light.oswietlenie_przedpokoj
-      - light.ceiling_korytarz
-      - light.kinkiet_schody
-      - light.ceiling_pracownia
-      - light.oswietlenie_pralnia
-      - media_player.philips_65oled707
-      - light.oswietlenie_lazienki
-      - light.oswietlenie_garderoby
-      - light.ledy_w_salonie
-      - light.oswietlenie_kuchni
-    data: {}
-    action: homeassistant.turn_off
   - action: lock.lock
     metadata: {}
     target:
       entity_id: lock.przedpokoj_zamek_drzwi_wejsciowych
     data: {}
+  - target:
+      entity_id:
+      - light.lampa_biurkowa_antek
+      - light.oswietlenie_antek
+      - light.oswietlenie_pralnia
+      - light.oswietlenie_lazienki
+      - light.oswietlenie_garderoby
+      - light.gabinet_lampka_biurkowa
+      - fan.gabinet_wentylator
+      - light.gabinet_oswietlenie
+      - light.przedpokoj_oswietlenie
+      - light.kuchnia_oswietlenie
+      - light.salon_ledy
+      - light.salon_oswietlenie
+      - media_player.salon_telewizor
+      - fan.salon_wentylator
+      - fan.salon_oczyszczacz_powietrza
+      - light.toaleta_oswietlenie
+      - light.pracownia_oswietlenie
+      - light.pokoj_goscinny_oswietlenie
+      - media_player.pokoj_goscinny_telewizor
+      - light.antresola_kinkiet
+      - light.korytarz_oswietlenie
+    data: {}
+    action: homeassistant.turn_off
   mode: single
   alias: Dobranoc
   icon: mdi:weather-night
@@ -345,11 +404,11 @@ restart_wifi_devices:
   - data: {}
     target:
       entity_id:
-      - switch.zasilanie_oswietlenia_pokoju_goscinnego
-      - switch.zasilanie_biurka_edyty
-      - switch.zasilanie_ledow_antka
       - switch.zasilanie_biurka_antka
-      - switch.wentylator_i_oswietlenie_w_salonie
+      - switch.salon_wentylator_i_oswietlenie
+      - switch.pracownia_biurko_edyty_zasilanie
+      - switch.pokoj_antka_ledy_zasilanie
+      - switch.pokoj_goscinny_oswietlenie_zasilanie
     action: switch.turn_off
   - delay:
       hours: 0
@@ -359,43 +418,43 @@ restart_wifi_devices:
   - data: {}
     target:
       entity_id:
-      - switch.zasilanie_oswietlenia_pokoju_goscinnego
-      - switch.zasilanie_biurka_edyty
-      - switch.zasilanie_ledow_antka
       - switch.zasilanie_biurka_antka
-      - switch.wentylator_i_oswietlenie_w_salonie
+      - switch.salon_wentylator_i_oswietlenie
+      - switch.pracownia_biurko_edyty_zasilanie
+      - switch.pokoj_antka_ledy_zasilanie
+      - switch.pokoj_goscinny_oswietlenie_zasilanie
     action: switch.turn_on
   - target:
       entity_id:
-      - button.blitzwolf_bw_shp6_2ad05a_uruchom_ponownie
-      - button.blitzwolf_bw_shp6_3766eb_uruchom_ponownie
-      - button.wemos_lolin32_8cbf7c_uruchom_ponownie
-      - button.nettigo_air_monitor_uruchom_ponownie
-      - button.shelly_1l_aacec4_uruchom_ponownie
-      - button.shelly_1l_aceb5f_uruchom_ponownie
-      - button.shelly_gas_c6811c_uruchom_ponownie
-      - button.shelly_motion_2_08a4e9_uruchom_ponownie
-      - button.shelly_1_mini_gen4_bc33a0_uruchom_ponownie
       - button.shelly_1pm_mini_gen3_411170_restart
-      - button.shelly_plus_1pm_b22864_restart
-      - button.shelly_plus_1pm_948ff8_uruchom_ponownie
-      - button.shelly_plus_1pm_9d35dc_restart
       - button.shelly_plus_1pm_b12a90_uruchom_ponownie
-      - button.shelly_plus_1pm_21e1dc_uruchom_ponownie
       - button.shelly_plus_2pm_8d28f4_restart
       - button.shelly_plus_2pm_b67728_restart
       - button.pralnia_shelly_plus_plug_s_2ffb28_uruchom_ponownie
-      - button.shelly_plus_plug_s_d00c84_uruchom_ponownie
-      - button.shelly_pro_1pm_80e0c0_uruchom_ponownie
-      - button.shelly_pro_3em_879c7c_restart
-      - button.shelly_plus_1_mini_af5390_uruchom_ponownie
-      - button.shelly_plus_pm_mini_af50f0_restart
-      - button.shelly_1pm_gen3_c6b6c4_uruchom_ponownie
       - button.shelly_1pm_gen3_c66e94_uruchom_ponownie
-      - button.shelly_1_gen3_cc7610_uruchom_ponownie
       - button.shelly_2pm_gen3_36522c_uruchom_ponownie
-      - button.shelly_1l_gen3_5713f8_uruchom_ponownie
-      - button.shelly_duo_bulb_gen3_667d58_uruchom_ponownie
+      - button.gabinet_oswietlenie_uruchom_ponownie
+      - button.gabinet_czujnik_dwutlenku_wegla_uruchom_ponownie
+      - button.przedpokoj_ledy_uruchom_ponownie
+      - button.przedpokoj_oswietlenie_uruchom_ponownie
+      - button.kuchnia_oswietlenie_blatu_uruchom_ponownie
+      - button.kuchnia_oswietlenie_uruchom_ponownie
+      - button.kuchnia_czujnik_ruchu_uruchom_ponownie
+      - button.kuchnia_czujnik_gazu_uruchom_ponownie
+      - button.kuchnia_zmywarka_uruchom_ponownie
+      - button.toaleta_oswietlenie_uruchom_ponownie
+      - button.pracownia_oswietlenie_uruchom_ponownie
+      - button.przedpokoj_licznik_energii_uruchom_ponownie
+      - button.salon_lampa_uruchom_ponownie_2
+      - button.pokoj_goscinny_lampka_uruchom_ponownie
+      - button.antresola_kinkiet_uruchom_ponownie
+      - button.korytarz_oswietlenie_uruchom_ponownie
+      - button.gabinet_oswietlenie_uruchom_ponownie_2
+      - button.pralnia_serwery_uruchom_ponownie
+      - button.gabinet_biurko_macka_uruchom_ponownie
+      - button.pokoj_antka_ledy_uruchom_ponownie
+      - button.pokoj_goscinny_oswietlenie_uruchom_ponownie
+      - button.na_zewnatrz_stacja_pogodowa_uruchom_ponownie
     data: {}
     action: button.press
   mode: single
@@ -417,66 +476,6 @@ humidification_start:
       target:
         entity_id: humidifier.xiaomi_mi_humidifier_cb1
       action: humidifier.turn_on
-alexa_harmony_activity_games:
-  alias: Włącz gry w salonie
-  sequence:
-  - if:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: remote.philips_65oled707
-        state:
-        - 'on'
-    then:
-    - action: remote.send_command
-      metadata: {}
-      data:
-        device: Telewizor
-        command: PowerOn
-      target:
-        entity_id: remote.salon
-    - delay:
-        hours: 0
-        minutes: 0
-        seconds: 2
-  - action: media_player.select_source
-    metadata: {}
-    data:
-      source: HDMI 1
-    target:
-      entity_id: media_player.philips_65oled707
-  mode: single
-  icon: mdi:sony-playstation
-alexa_harmony_activity_smart_tv:
-  alias: Włącz smart TV w salonie
-  sequence:
-  - if:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: remote.philips_65oled707
-        state:
-        - 'on'
-    then:
-    - action: remote.send_command
-      metadata: {}
-      data:
-        device: Telewizor
-        command: PowerOn
-      target:
-        entity_id: remote.salon
-    - delay:
-        hours: 0
-        minutes: 0
-        seconds: 2
-  - action: remote.send_command
-    metadata: {}
-    data:
-      command: Home
-    target:
-      entity_id: remote.philips_65oled707
-  mode: single
-  icon: mdi:television-shimmer
 alexa_harmony_power_off:
   alias: Wyłącz sprzęt RTV w salonie
   sequence:
@@ -484,93 +483,9 @@ alexa_harmony_power_off:
     metadata: {}
     data: {}
     target:
-      entity_id: remote.philips_65oled707
+      entity_id: remote.salon_telewizor_remote
   mode: single
   icon: mdi:television-off
-kamera_ptz_w_gore:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_w_gore
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ w górę
-  description: ''
-kamera_ptz_w_dol:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_w_dol
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ w dół
-  description: ''
-kamera_ptz_w_lewo:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_w_lewo
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ w lewo
-  description: ''
-kamera_ptz_w_prawo:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_w_prawo
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ w prawo
-  description: ''
-kamera_ptz_przybliz:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_przybliz
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ przybliż
-  description: ''
-kamera_ptz_oddal:
-  sequence:
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_oddal
-  - action: button.press
-    metadata: {}
-    data: {}
-    target:
-      entity_id: button.reolink_e1_zoom_ptz_stop
-  alias: Kamera PTZ oddal
-  description: ''
 kamera_nagrywaj:
   sequence:
   - action: camera.record
@@ -580,7 +495,7 @@ kamera_nagrywaj:
       lookback: 10
       filename: /media/salon/{{ now().strftime('%Y%m%d_%H%M%S') }}.mp4
     target:
-      entity_id: camera.salon
+      entity_id: camera.salon_kamera
   alias: Kamera nagrywaj
   description: ''
   mode: queued
@@ -590,163 +505,144 @@ wroc_do_telewizji_w_salonie:
   - action: media_player.select_source
     metadata: {}
     target:
-      entity_id: media_player.philips_65oled707
+      entity_id: media_player.salon_telewizor
     data:
       source: HDMI 3
   alias: Wróć do telewizji w salonie
   description: ''
 odtworz_media_na_sonos:
   alias: Odtwórz media na Sonos
-  variables:
-    players:
-      sonos_arc: media_player.sonos_arc
-      sonos_one: media_player.sonos_one
-      symfonisk_bookshelf: media_player.symfonisk_bookshelf
+  description: 'Odtwarza stację radiową lub playlistę z ulubionych Sonos na wskazanym
+    głośniku: Sonos Arc (salon), Sonos One (gabinet), Symfonisk Bookshelf (sypialnia).'
+  mode: parallel
   fields:
     player:
       name: Odtwarzacz
-      description: Nazwa odtwarzacza Sonos
+      description: Nazwa głośnika Sonos
       example: Sonos Arc
       required: true
+      selector:
+        select:
+          options:
+          - Sonos Arc
+          - Sonos One
+          - Symfonisk Bookshelf
     media:
       name: Media
-      description: Nazwa mediów (radia, playlisty)
+      description: Nazwa ulubionej stacji lub playlisty Sonos
       example: Eska ROCK
       required: true
+      selector:
+        text: {}
+  variables:
+    players:
+      sonos_arc: media_player.salon_sonos_arc
+      sonos_one: media_player.gabinet_sonos_one
+      symfonisk_bookshelf: media_player.symfonisk_bookshelf
   sequence:
   - variables:
-      favs: '{{ state_attr(''sensor.sonos_favorites'', ''items'') | default({}) }}'
-      fav_id: "{% set ns = namespace(fav=\"\") %}\n{% for key, val in favs.items()
-        %}\n  {% if ns.fav == \"\" and val.lower().replace(\" \", \"\") == media.lower().replace(\"
-        \", \"\") %}\n    {% set ns.fav = key %}\n  {% endif %}\n{% endfor %}\n{{
-        ns.fav }}\n"
+      player_entity: '{{ players.get(player | lower | replace('' '', ''_'')) }}'
+      favs: '{{ state_attr(''sensor.sonos_favorites'', ''items'') or {} }}'
+      wanted: '{{ media | lower | replace('' '', '''') }}'
+      fav_id: "{%- for id, name in favs.items() if name | lower | replace(' ', '')
+        == wanted -%}\n  {%- if loop.first %}{{ id }}{% endif -%}\n{%- endfor -%}"
   - if:
     - condition: template
-      value_template: '{{ fav_id != "" }}'
+      value_template: '{{ player_entity is none or fav_id == '''' }}'
     then:
-    - target:
-        entity_id: '{{players[player.lower().replace(" ", "_")] }}'
+    - variables:
+        result:
+          success: false
+          error: Nie znaleziono głośnika lub mediów
+          available_media: '{{ favs.values() | list }}'
+    else:
+    - action: media_player.play_media
+      target:
+        entity_id: '{{ player_entity }}'
       data:
         media:
           media_content_id: '{{ fav_id }}'
           media_content_type: favorite_item_id
-          metadata: {}
-      action: media_player.play_media
     - variables:
         result:
           success: true
-    else:
-    - variables:
-        result:
-          success: false
   - set_conversation_response: '{{ result }}'
   - stop: ''
     response_variable: result
-  description: ''
 zmien_kanal_na_tv:
-  sequence:
-  - variables:
-      result: false
-      channel_number: -1
-      channels:
-        tvp1: 1
-        tvp2: 2
-        polsat: 5
-        polsat2: 254
-        tvn: 3
-        puls: 7
-        puls2: 8
-        tvn7: 4
-        tv4: 6
-        tv6: 13
-        tvn24: 22
-        polsatnews: 29
-        hgtv: 335
-        tvp3: 25
-        tvnturbo: 334
-        tvnstyle: 40
-        tefałen: 3
-  - if:
-    - condition: template
-      value_template: '{{ channel.lower().replace('' '', '''') in channels }}'
-    then:
-    - variables:
-        channel_number: '{{ channels[channel.lower().replace('' '', '''')] }}'
-    else:
-    - if:
-      - condition: template
-        value_template: '{{ channel | is_number }}'
-      then:
-      - variables:
-          channel_number: '{{ channel }}'
-  - if:
-    - condition: template
-      value_template: '{{ channel_number == -1 }}'
-    then:
-    - stop: no channel found
-      error: true
-  - repeat:
-      for_each: '{{ channel_number | string | list }}'
-      sequence:
-      - action: remote.send_command
-        metadata: {}
-        data:
-          device: Telewizor
-          command: '{{ repeat.item }}'
-          delay_secs: 0
-        target:
-          entity_id: remote.salon
+  alias: Zmień kanał na TV
+  description: Przełącza kanał telewizora w salonie. Przyjmuje nazwę kanału (np. TVP1,
+    Polsat, TVN24, HGTV) albo jego numer.
+  icon: mdi:television-shimmer
+  mode: single
   fields:
     channel:
-      selector:
-        text:
       name: Kanał
       description: Nazwa lub numer kanału TV
       example: tvnstyle
       required: true
-  alias: Zmień kanał na TV
-  description: ''
-  icon: mdi:television-shimmer
-alert_dla_antka:
+      selector:
+        text: {}
+  variables:
+    channels:
+      tvp1: 1
+      tvp2: 2
+      tvn: 3
+      tefałen: 3
+      tvn7: 4
+      polsat: 5
+      tv4: 6
+      puls: 7
+      puls2: 8
+      tv6: 13
+      tvn24: 22
+      tvp3: 25
+      polsatnews: 29
+      tvnstyle: 40
+      polsat2: 254
+      tvnturbo: 334
+      hgtv: 335
   sequence:
-  - action: light.toggle
-    metadata: {}
-    data: {}
-    target:
-      area_id: pokoj_antka
-  - delay:
-      hours: 0
-      minutes: 0
-      seconds: 1
-      milliseconds: 0
-  - action: light.toggle
-    metadata: {}
-    data: {}
-    target:
-      area_id: pokoj_antka
-  - delay:
-      hours: 0
-      minutes: 0
-      seconds: 1
-      milliseconds: 0
-  - action: light.toggle
-    metadata: {}
-    data: {}
-    target:
-      area_id: pokoj_antka
-  - delay:
-      hours: 0
-      minutes: 0
-      seconds: 1
-      milliseconds: 0
-  - action: light.toggle
-    metadata: {}
-    data: {}
-    target:
-      area_id: pokoj_antka
+  - variables:
+      key: '{{ channel | string | lower | replace('' '', '''') }}'
+      channel_number: '{%- if key in channels -%}{{ channels[key] }} {%- elif key
+        | is_number -%}{{ key | int }} {%- else -%}{{ none }}{%- endif -%}'
+  - if: '{{ channel_number is none }}'
+    then:
+    - variables:
+        result:
+          success: false
+          error: 'Nieznany kanał: {{ channel }}'
+    - stop: ''
+      response_variable: result
+  - repeat:
+      for_each: '{{ channel_number | string | list }}'
+      sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.salon
+        data:
+          device: Telewizor
+          command: '{{ repeat.item }}'
+          delay_secs: 0
+  - variables:
+      result:
+        success: true
+        channel: '{{ channel_number }}'
+  - stop: ''
+    response_variable: result
+alert_dla_antka:
   alias: Alert dla Antka
-  description: ''
   icon: mdi:lightbulb-alert-outline
+  mode: single
+  sequence:
+  - repeat:
+      count: 4
+      sequence:
+      - action: light.toggle
+        target:
+          area_id: pokoj_antka
+      - delay: 00:00:01
 wlacz_telewizje_w_salonie:
   alias: Włącz telewizję w salonie
   sequence:
@@ -763,58 +659,82 @@ wlacz_telewizje_w_salonie:
     - action: media_player.turn_on
       metadata: {}
       target:
-        entity_id: media_player.philips_65oled707
+        entity_id: media_player.salon_telewizor
       data: {}
       continue_on_error: true
   mode: single
   icon: mdi:television
   description: ''
 get_weather_forecast:
+  alias: Pobierz prognozę pogody
+  description: Zwraca prognozę pogody dla domu w rozbiciu na dzień i noc na najbliższe
+    dni. Używaj przy pytaniach o pogodę na jutro i kolejne dni.
+  mode: parallel
   sequence:
   - action: weather.get_forecasts
-    metadata: {}
     target:
       entity_id: weather.dom
     data:
       type: twice_daily
     response_variable: forecast
+  - variables:
+      result:
+        forecast: '{{ forecast[''weather.dom''].forecast[:10] }}'
   - stop: ''
-    response_variable: forecast
-  alias: Pobierz prognozę pogody
-  description: ''
+    response_variable: result
 odtworz_media_na_echo:
   alias: Odtwórz media na Echo
-  description: ''
-  variables:
-    devices:
-      echo_show: 9727e389823d861a56e1dbc56d9fc27e
-      echo_dot: 8fdf0b4dd3e50cd5718f30ed128a87d1
-      echo_plus: d5ac3e5566507932133583a2411e2499
+  description: 'Odtwarza radio, muzykę lub podcast na głośniku Echo przez komendę
+    tekstową Alexy: Echo Show (kuchnia), Echo Dot (pracownia), Echo Plus (pokój Antka).'
+  mode: parallel
   fields:
     player:
       name: Odtwarzacz
-      description: Nazwa odtwarzacza Echo
+      description: Nazwa głośnika Echo
       example: Echo Show
       required: true
+      selector:
+        select:
+          options:
+          - Echo Show
+          - Echo Dot
+          - Echo Plus
     media:
       name: Media
       description: Tytuł lub identyfikator mediów
       example: RMF FM
       required: true
+      selector:
+        text: {}
     source:
-      name: Żródło
-      description: Źródło pochodzenia mediów
+      name: Źródło
+      description: Serwis, z którego pochodzą media
       example: TUNEIN
       required: true
+      selector:
+        text: {}
+  variables:
+    devices:
+      echo_show: 9727e389823d861a56e1dbc56d9fc27e
+      echo_dot: 8fdf0b4dd3e50cd5718f30ed128a87d1
+      echo_plus: d5ac3e5566507932133583a2411e2499
   sequence:
-  - action: alexa_devices.send_text_command
-    metadata: {}
-    data:
-      device_id: '{{ devices[player.lower().replace(" ", "_")] }}'
-      text_command: Play {{ media }} from {{ source }}
   - variables:
-      result:
-        success: true
+      device_id: '{{ devices.get(player | lower | replace('' '', ''_'')) }}'
+  - if: '{{ device_id is none }}'
+    then:
+    - variables:
+        result:
+          success: false
+          error: Nieznany głośnik Echo
+    else:
+    - action: alexa_devices.send_text_command
+      data:
+        device_id: '{{ device_id }}'
+        text_command: Play {{ media }} from {{ source }}
+    - variables:
+        result:
+          success: true
   - set_conversation_response: '{{ result }}'
   - stop: ''
     response_variable: result
@@ -824,7 +744,7 @@ wlacz_wylacz_wentylator:
     metadata: {}
     data: {}
     target:
-      entity_id: fan.ceiling_salon
+      entity_id: fan.salon_wentylator
   alias: Włącz/wyłącz wentylator w salonie
   description: ''
 zwieksz_glosnosc_w_salonie:
@@ -833,7 +753,7 @@ zwieksz_glosnosc_w_salonie:
     metadata: {}
     data: {}
     target:
-      entity_id: media_player.sonos_arc
+      entity_id: media_player.salon_sonos_arc
   alias: Zwiększ głośność w salonie
   description: ''
   icon: mdi:volume-plus
@@ -843,35 +763,10 @@ zmniejsz_glosnosc_w_salonie:
     metadata: {}
     data: {}
     target:
-      entity_id: media_player.sonos_arc
+      entity_id: media_player.salon_sonos_arc
   alias: Zmniejsz głośność w salonie
   description: ''
   icon: mdi:volume-minus
-radio:
-  sequence:
-  - action: media_player.play_media
-    metadata: {}
-    target:
-      entity_id: media_player.sonos_arc
-    data:
-      media:
-        media_content_id: FV:2/7
-        media_content_type: favorite_item_id
-        metadata:
-          title: Anty Radio
-          thumbnail: https://cdn-radiotime-logos.tunein.com/s9608q.png
-          media_class: genre
-          children_media_class:
-          navigateIds:
-          - {}
-          - media_content_type: favorites
-            media_content_id: ''
-          - media_content_type: favorites_folder
-            media_content_id: object.item.audioItem.audioBroadcast
-          browse_entity_id: media_player.sonos_arc
-  alias: Odtwarzaj radio w salonie
-  description: ''
-  icon: mdi:radio
 zablokuj_zamek_drzwi_wejsciowych:
   sequence:
   - action: lock.lock
@@ -890,3 +785,45 @@ zablokuj_zamek_drzwi_wejsciowych_duplikuj:
     data: {}
   alias: Otwórz zamek drzwi wejściowych
   description: ''
+kamera_ptz:
+  alias: Kamera PTZ
+  icon: mdi:cctv
+  mode: queued
+  max: 5
+  fields:
+    kierunek:
+      name: Kierunek
+      required: true
+      selector:
+        select:
+          options:
+          - label: W górę
+            value: w_gore
+          - label: W dół
+            value: w_dol
+          - label: W lewo
+            value: w_lewo
+          - label: W prawo
+            value: w_prawo
+          - label: Przybliż
+            value: przybliz
+          - label: Oddal
+            value: oddal
+    czas_ms:
+      name: Czas ruchu
+      selector:
+        number:
+          min: 0
+          max: 2000
+          step: 100
+          unit_of_measurement: ms
+  sequence:
+  - action: button.press
+    target:
+      entity_id: button.salon_kamera_ptz_{{ kierunek }}
+  - delay:
+      milliseconds: '{{ czas_ms | default(0) | int }}'
+  - action: button.press
+    target:
+      entity_id: button.salon_kamera_ptz_stop
+    data: {}

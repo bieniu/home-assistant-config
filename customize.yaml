@@ -7,15 +7,11 @@ sensor.cloud_gateway_ultra_podlaczonych:
 sun.sun:
   friendly_name: "Słońce"
 
-climate.grzejnik_gabinet:
-  target_temp_step: 0.5
 climate.grzejnik_lazienka:
   target_temp_step: 0.5
-climate.grzejnik_goscinny:
+climate.pokoj_goscinny_grzejnik:
   target_temp_step: 0.5
-climate.drabinka_lazienka:
-  target_temp_step: 0.5
-climate.grzejnik_antresola:
+climate.antresola_grzejnik:
   target_temp_step: 0.5
 
 sensor.aktywne_problemy:

@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "BlitzWolf BW-SHP6 [ED007D]"
+  device_name: "Lampki dekoracyjne"
   host_name: "blitzwolf-bw-shp6-ed007d"
   current_res: "0.00290"
   voltage_div: "940"
@@ -83,8 +83,9 @@ status_led:
 
 sensor:
   - platform: uptime
-    name: "Ostatni restart"
+    name: "Czas pracy"
     type: "timestamp"
+    device_class: "uptime"
     entity_category: "diagnostic"
 
   - platform: wifi_signal
@@ -102,7 +103,7 @@ sensor:
     current_resistor: ${current_res}
     voltage_divider: ${voltage_div}
     power:
-      name: "Pobór mocy"
+      name: "Moc"
       unit_of_measurement: "W"
       device_class: "power"
       on_value_range:

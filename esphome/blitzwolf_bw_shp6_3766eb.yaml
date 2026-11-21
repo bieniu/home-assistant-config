@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "BlitzWolf BW-SHP6 [3766EB]"
+  device_name: "Serwery"
   host_name: "blitzwolf-bw-shp6-3766eb"
   current_res: "0.00290"
   voltage_div: "940"
@@ -8,6 +8,7 @@ substitutions:
 esphome:
   name: ${host_name}
   friendly_name: ${device_name}
+  area: Pralnia
 
 esp8266:
   board: esp8285
@@ -84,8 +85,9 @@ status_led:
 
 sensor:
   - platform: uptime
-    name: "Ostatni restart"
+    name: "Czas pracy"
     type: "timestamp"
+    device_class: "uptime"
     entity_category: "diagnostic"
 
   - platform: wifi_signal
@@ -103,7 +105,7 @@ sensor:
     current_resistor: ${current_res}
     voltage_divider: ${voltage_div}
     power:
-      name: "Pobór mocy"
+      name: "Moc"
       unit_of_measurement: "W"
       device_class: "power"
       on_value_range:

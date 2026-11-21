@@ -1,10 +1,19 @@
 substitutions:
-  device_name: "Shelly 1L [AACEC4]"
+  device_name: "Kinkiet"
   host_name: "shelly-1l-aacec4"
 
 esphome:
   name: ${host_name}
   friendly_name: ${device_name}
+  area: Antresola
+  areas:
+    - id: schody
+      name: Schody
+  devices:
+    - id: ledy
+      name: LEDy
+      relation: via
+      area_id: schody
 
 esp8266:
   board: esp01_1m
@@ -43,8 +52,9 @@ time:
 
 sensor:
   - platform: uptime
-    name: "Ostatni restart"
+    name: "Czas pracy"
     type: "timestamp"
+    device_class: "uptime"
     entity_category: "diagnostic"
 
   - platform: wifi_signal
@@ -135,7 +145,7 @@ button:
 
 event:
   - platform: template
-    name: "Przycisk 1"
+    name: "Przycisk"
     device_class: button
     id: button_1
     event_types:
@@ -143,10 +153,10 @@ event:
       - "double_push"
     disabled_by_default: true
   - platform: template
-    name: "Przycisk 2"
+    name: "Przycisk"
     device_class: button
     id: button_2
     event_types:
       - "single_push"
       - "double_push"
-    disabled_by_default: true
+    device_id: ledy
