@@ -3,20 +3,6 @@ devices_away_mode:
   - data: {}
     target:
       entity_id:
-      - light.oswietlenie_antek
-      - light.lampa_biurkowa_antek
-      - light.leds_schody
-      - light.lightstrip_antek
-      - light.lightstrip_sypialnia
-      - light.table_lamp_sypialnia
-      - light.oswietlenie_pralnia
-      - fan.xiaomi_mi_standing_fan_2
-      - humidifier.xiaomi_mi_humidifier_cb1
-      - light.oswietlenie_lazienki
-      - light.oswietlenie_garderoby
-      - light.oswietlenie_sypialni
-      - light.oswietlenie_lozka_w_sypialni
-      - light.lustro_lazienka
       - light.gabinet_lampa
       - light.gabinet_lampka_biurkowa
       - fan.gabinet_wentylator
@@ -36,13 +22,29 @@ devices_away_mode:
       - light.antresola_bramka_lampka
       - light.antresola_kinkiet
       - light.korytarz_oswietlenie
-      - light.pokoj_antka_drzewko
       - light.pokoj_antka_lampki_dekoracyjne
       - light.pokoj_antka_predkosciomierz
+      - light.pralnia_oswietlenie
+      - light.pokoj_antka_oswietlenie
+      - light.pokoj_antka_lampka_biurkowa
+      - light.pokoj_antka_ledy
+      - fan.pokoj_antka_wentylator
+      - light.sypialnia_oswietlenie
+      - light.sypialnia_lozko
+      - light.sypialnia_ledy
+      - light.sypialnia_lampka
+      - humidifier.sypialnia_nawilzacz
+      - light.lazienka_lustro
+      - light.lazienka_oswietlenie
+      - light.garderoba_oswietlenie
+      - light.schody_ledy
+      - light.pokoj_antka_panele_led
+      - light.antresola_lampki_swiateczne
+      - light.kuchnia_lampki_swiateczne
     action: homeassistant.turn_off
   - repeat:
       for_each:
-      - media_player.sony_kd_55xf8596
+      - media_player.pokoj_goscinny_telewizor
       - media_player.salon_telewizor
       sequence:
       - if:
@@ -62,11 +64,10 @@ heating_day:
   - action: climate.set_temperature
     target:
       entity_id:
-      - climate.grzejnik_antek
       - climate.kuchnia_grzejnik
       - climate.salon_grzejnik
       - climate.pracownia_grzejnik
-      - climate.antresola_grzejnik
+      - climate.pokoj_antka_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_day'') }}'
   - action: climate.set_temperature
@@ -78,14 +79,19 @@ heating_day:
     continue_on_error: true
   - action: climate.set_temperature
     target:
+      entity_id: climate.antresola_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_day'') }}'
+    continue_on_error: true
+  - action: climate.set_temperature
+    target:
       entity_id: climate.pokoj_goscinny_grzejnik
     data:
       temperature: '{{ states(''input_number.pomieszczenia_pomocnicze_temperatura_dzien'')
         }}'
   - action: climate.set_temperature
     target:
-      entity_id:
-      - climate.grzejnik_sypialnia
+      entity_id: climate.sypialnia_grzejnik
     data:
       temperature: '{{ states(''input_number.bedroom_temperature_day'') }}'
   - action: climate.set_temperature
@@ -104,13 +110,12 @@ heating_day:
     continue_on_error: true
   - action: climate.set_temperature
     target:
-      entity_id:
-      - climate.grzejnik_lazienka
+      entity_id: climate.lazienka_grzejnik
     data:
       temperature: '{{ states(''input_number.bathroom_temperature_day'') }}'
   - if:
     - condition: numeric_state
-      entity_id: sensor.xiaomi_mi_humidifier_cb1_poziom_wody
+      entity_id: sensor.sypialnia_nawilzacz_poziom_wody
       above: 5
     then:
     - action: humidifier.set_mode
@@ -118,7 +123,7 @@ heating_day:
       data:
         mode: Auto
       target:
-        entity_id: humidifier.xiaomi_mi_humidifier_cb1
+        entity_id: humidifier.sypialnia_nawilzacz
   - action: script.humidification_start
     data: {}
   mode: single
@@ -132,13 +137,18 @@ heating_night:
       - climate.kuchnia_grzejnik
       - climate.salon_grzejnik
       - climate.pracownia_grzejnik
-      - climate.antresola_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_night'') }}'
   - action: climate.set_temperature
     target:
       entity_id:
       - climate.gabinet_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_night'') }}'
+    continue_on_error: true
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.antresola_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_night'') }}'
     continue_on_error: true
@@ -151,14 +161,13 @@ heating_night:
   - action: climate.set_temperature
     target:
       entity_id:
-      - climate.grzejnik_sypialnia
-      - climate.grzejnik_antek
+      - climate.pokoj_antka_grzejnik
+      - climate.sypialnia_grzejnik
     data:
       temperature: '{{ states(''input_number.bedroom_temperature_night'') }}'
   - action: climate.set_temperature
     target:
-      entity_id:
-      - climate.grzejnik_lazienka
+      entity_id: climate.lazienka_grzejnik
     data:
       temperature: '{{ states(''input_number.bathroom_temperature_night'') }}'
   - action: climate.set_temperature
@@ -177,7 +186,7 @@ heating_night:
     continue_on_error: true
   - if:
     - condition: numeric_state
-      entity_id: sensor.xiaomi_mi_humidifier_cb1_poziom_wody
+      entity_id: sensor.sypialnia_nawilzacz_poziom_wody
       above: 5
     then:
     - action: humidifier.set_mode
@@ -185,7 +194,7 @@ heating_night:
       data:
         mode: Silent
       target:
-        entity_id: humidifier.xiaomi_mi_humidifier_cb1
+        entity_id: humidifier.sypialnia_nawilzacz
   - action: script.humidification_start
     data: {}
   mode: single
@@ -195,14 +204,13 @@ heating_away_mode:
   sequence:
   - target:
       entity_id:
-      - climate.grzejnik_antek
-      - climate.grzejnik_sypialnia
-      - climate.grzejnik_lazienka
       - climate.kuchnia_grzejnik
       - climate.salon_grzejnik
       - climate.pracownia_grzejnik
       - climate.pokoj_goscinny_grzejnik
-      - climate.antresola_grzejnik
+      - climate.pokoj_antka_grzejnik
+      - climate.sypialnia_grzejnik
+      - climate.lazienka_grzejnik
     data:
       temperature: '{{ states(''input_number.temperature_away'') }}'
     action: climate.set_temperature
@@ -228,8 +236,13 @@ heating_away_mode:
     action: climate.set_temperature
     continue_on_error: true
   - target:
-      entity_id:
-      - humidifier.xiaomi_mi_humidifier_cb1
+      entity_id: climate.antresola_grzejnik
+    data:
+      temperature: '{{ states(''input_number.temperature_away'') }}'
+    action: climate.set_temperature
+    continue_on_error: true
+  - target:
+      entity_id: humidifier.sypialnia_nawilzacz
     data: {}
     action: humidifier.turn_off
   mode: single
@@ -264,26 +277,32 @@ heating_season_end:
   - action: climate.set_temperature
     metadata: {}
     data:
+      temperature: 4
+    target:
+      entity_id: climate.antresola_grzejnik
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
       temperature: 5
     target:
       entity_id:
-      - climate.grzejnik_antek
-      - climate.grzejnik_sypialnia
       - climate.kuchnia_grzejnik
       - climate.salon_grzejnik
       - climate.pracownia_grzejnik
+      - climate.pokoj_antka_grzejnik
+      - climate.sypialnia_grzejnik
   - action: climate.set_temperature
     metadata: {}
     data:
       temperature: 7
     target:
       entity_id:
-      - climate.grzejnik_lazienka
       - climate.pokoj_goscinny_grzejnik
-      - climate.antresola_grzejnik
+      - climate.lazienka_grzejnik
   - action: humidifier.turn_off
     target:
-      entity_id: humidifier.xiaomi_mi_humidifier_cb1
+      entity_id: humidifier.sypialnia_nawilzacz
     data: {}
   mode: single
   alias: Koniec sezonu grzewczego
@@ -311,6 +330,13 @@ heating_airing_begin:
     data:
       temperature: 4
     target:
+      entity_id: climate.antresola_grzejnik
+    continue_on_error: true
+  - action: climate.set_temperature
+    metadata: {}
+    data:
+      temperature: 4
+    target:
       entity_id:
       - climate.toaleta_grzejnik_drabinkowy
     continue_on_error: true
@@ -328,23 +354,21 @@ heating_airing_begin:
       temperature: 5
     target:
       entity_id:
-      - climate.grzejnik_antek
-      - climate.grzejnik_sypialnia
       - climate.kuchnia_grzejnik
       - climate.salon_grzejnik
       - climate.pracownia_grzejnik
+      - climate.pokoj_antka_grzejnik
+      - climate.sypialnia_grzejnik
   - action: climate.set_temperature
     metadata: {}
     data:
       temperature: 7
     target:
       entity_id:
-      - climate.grzejnik_lazienka
       - climate.pokoj_goscinny_grzejnik
-      - climate.antresola_grzejnik
+      - climate.lazienka_grzejnik
   - target:
-      entity_id:
-      - humidifier.xiaomi_mi_humidifier_cb1
+      entity_id: humidifier.sypialnia_nawilzacz
     data: {}
     action: humidifier.turn_off
   mode: single
@@ -357,7 +381,7 @@ light_turn_on_antek_leds:
   sequence:
   - action: light.turn_on
     target:
-      entity_id: light.lightstrip_antek
+      entity_id: light.pokoj_antka_ledy
     data:
       brightness: 150
       hs_color:
@@ -372,11 +396,6 @@ alexa_goodnight:
     data: {}
   - target:
       entity_id:
-      - light.lampa_biurkowa_antek
-      - light.oswietlenie_antek
-      - light.oswietlenie_pralnia
-      - light.oswietlenie_lazienki
-      - light.oswietlenie_garderoby
       - light.gabinet_lampka_biurkowa
       - fan.gabinet_wentylator
       - light.gabinet_oswietlenie
@@ -386,29 +405,34 @@ alexa_goodnight:
       - light.salon_oswietlenie
       - media_player.salon_telewizor
       - fan.salon_wentylator
-      - fan.salon_oczyszczacz_powietrza
       - light.toaleta_oswietlenie
       - light.pracownia_oswietlenie
       - light.pokoj_goscinny_oswietlenie
       - media_player.pokoj_goscinny_telewizor
       - light.antresola_kinkiet
       - light.korytarz_oswietlenie
+      - light.pralnia_oswietlenie
+      - light.pokoj_antka_oswietlenie
+      - light.pokoj_antka_lampka_biurkowa
+      - light.lazienka_oswietlenie
+      - light.garderoba_oswietlenie
     data: {}
     action: homeassistant.turn_off
   mode: single
   alias: Dobranoc
   icon: mdi:weather-night
+  description: ''
 restart_wifi_devices:
   alias: Restart urządzeń Wi-Fi
   sequence:
   - data: {}
     target:
       entity_id:
-      - switch.zasilanie_biurka_antka
       - switch.salon_wentylator_i_oswietlenie
       - switch.pracownia_biurko_edyty_zasilanie
       - switch.pokoj_antka_ledy_zasilanie
       - switch.pokoj_goscinny_oswietlenie_zasilanie
+      - switch.pokoj_antka_biurko_antka
     action: switch.turn_off
   - delay:
       hours: 0
@@ -418,20 +442,14 @@ restart_wifi_devices:
   - data: {}
     target:
       entity_id:
-      - switch.zasilanie_biurka_antka
       - switch.salon_wentylator_i_oswietlenie
       - switch.pracownia_biurko_edyty_zasilanie
       - switch.pokoj_antka_ledy_zasilanie
       - switch.pokoj_goscinny_oswietlenie_zasilanie
+      - switch.pokoj_antka_biurko_antka
     action: switch.turn_on
   - target:
       entity_id:
-      - button.shelly_1pm_mini_gen3_411170_restart
-      - button.shelly_plus_1pm_b12a90_uruchom_ponownie
-      - button.shelly_plus_2pm_8d28f4_restart
-      - button.shelly_plus_2pm_b67728_restart
-      - button.pralnia_shelly_plus_plug_s_2ffb28_uruchom_ponownie
-      - button.shelly_1pm_gen3_c66e94_uruchom_ponownie
       - button.shelly_2pm_gen3_36522c_uruchom_ponownie
       - button.gabinet_oswietlenie_uruchom_ponownie
       - button.gabinet_czujnik_dwutlenku_wegla_uruchom_ponownie
@@ -455,6 +473,12 @@ restart_wifi_devices:
       - button.pokoj_antka_ledy_uruchom_ponownie
       - button.pokoj_goscinny_oswietlenie_uruchom_ponownie
       - button.na_zewnatrz_stacja_pogodowa_uruchom_ponownie
+      - button.pralnia_pralka_uruchom_ponownie
+      - button.pralnia_oswietlenie_uruchom_ponownie
+      - button.pokoj_antka_oswietlenie_uruchom_ponownie
+      - button.sypialnia_shelly_plus_2pm_8d28f4_uruchom_ponownie
+      - button.schody_ledy_uruchom_ponownie
+      - button.garderoba_shelly_plus_2pm_b67728_uruchom_ponownie
     data: {}
     action: button.press
   mode: single
@@ -466,15 +490,15 @@ humidification_start:
   sequence:
   - if:
     - condition: numeric_state
-      entity_id: sensor.humidity_sypialnia
+      entity_id: sensor.sypialnia_czujnik_temperatury_wilgotnosc
       below: input_number.target_humidity
     - condition: numeric_state
-      entity_id: sensor.xiaomi_mi_humidifier_cb1_poziom_wody
+      entity_id: sensor.sypialnia_nawilzacz_poziom_wody
       above: 5
     then:
     - data: {}
       target:
-        entity_id: humidifier.xiaomi_mi_humidifier_cb1
+        entity_id: humidifier.sypialnia_nawilzacz
       action: humidifier.turn_on
 alexa_harmony_power_off:
   alias: Wyłącz sprzęt RTV w salonie
@@ -607,7 +631,9 @@ zmien_kanal_na_tv:
       key: '{{ channel | string | lower | replace('' '', '''') }}'
       channel_number: '{%- if key in channels -%}{{ channels[key] }} {%- elif key
         | is_number -%}{{ key | int }} {%- else -%}{{ none }}{%- endif -%}'
-  - if: '{{ channel_number is none }}'
+  - if:
+    - condition: template
+      value_template: '{{ channel_number is none }}'
     then:
     - variables:
         result:
@@ -620,7 +646,7 @@ zmien_kanal_na_tv:
       sequence:
       - action: remote.send_command
         target:
-          entity_id: remote.salon
+          entity_id: remote.salon_kontroler_podczerwieni
         data:
           device: Telewizor
           command: '{{ repeat.item }}'
@@ -655,7 +681,7 @@ wlacz_telewizje_w_salonie:
         num_repeats: 2
         delay_secs: 0.4
       target:
-        entity_id: remote.salon
+        entity_id: remote.salon_kontroler_podczerwieni
     - action: media_player.turn_on
       metadata: {}
       target:

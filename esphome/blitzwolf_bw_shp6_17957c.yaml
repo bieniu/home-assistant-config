@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "BlitzWolf BW-SHP6 [17957C]"
+  device_name: "Wtyczka"
   host_name: "blitzwolf-bw-shp6-17957c"
   current_res: "0.00290"
   voltage_div: "940"

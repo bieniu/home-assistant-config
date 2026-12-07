@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "Drzewko"
+  device_name: "Wtyczka"
   host_name: "blitzwolf-bw-shp6-ecf9ea"
   current_res: "0.00290"
   voltage_div: "940"

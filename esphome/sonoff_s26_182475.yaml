@@ -1,5 +1,5 @@
 substitutions:
-  device_name: "Sonoff S26 [182475]"
+  device_name: "Wtyczka"
   host_name: "sonoff-s26-182475"
 
 esphome:

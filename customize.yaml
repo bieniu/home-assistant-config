@@ -7,11 +7,9 @@ sensor.cloud_gateway_ultra_podlaczonych:
 sun.sun:
   friendly_name: "Słońce"
 
-climate.grzejnik_lazienka:
+climate.lazienka_grzejnik:
   target_temp_step: 0.5
 climate.pokoj_goscinny_grzejnik:
-  target_temp_step: 0.5
-climate.antresola_grzejnik:
   target_temp_step: 0.5
 
 sensor.aktywne_problemy:
@@ -22,31 +20,31 @@ sensor.wszystkie_problemy:
   unit_of_measurement: "problemów"
 
 update.aplikacje_truenas_cloudflared:
-  entity_picture: /local/cloudflared.png
+  entity_picture: /api/image/serve/f5c717583240df2b04777d662921d123/512x512
 
 update.aplikacje_truenas_paperless:
-  entity_picture: /local/paperless.png
+  entity_picture: /api/image/serve/08f5ef30e888966e35bbd0abf72c0926/512x512
 
 update.aplikacje_truenas_immich:
-  entity_picture: /local/immich.png
+  entity_picture: /api/image/serve/12896d129547dd8e811e24a9ccc355bc/512x512
 
 update.aplikacje_truenas_dockhand:
-  entity_picture: /local/dockhand.png
+  entity_picture: /api/image/serve/e0bbbef78fa499fab179fc51f4ea9060/512x512
 
 update.aplikacje_truenas_syncthing:
-  entity_picture: /local/syncthing.png
+  entity_picture: /api/image/serve/041e218c6694db79da3e13ebc104b939/512x512
 
 update.aplikacje_truenas_firefly:
-  entity_picture: /local/firefly.png
+  entity_picture: /api/image/serve/d2d5a61203fd4f6a1d15c5325b6378ed/512x512
 
 update.aplikacje_truenas_it_tools:
-  entity_picture: /local/it_tools.png
+  entity_picture: /api/image/serve/2835e93e02f767d01d382c21f69fd31d/512x512
 
 update.aplikacje_truenas_termix:
-  entity_picture: /local/termix.png
+  entity_picture: /api/image/serve/8ebb73fbd492eebd08c4ab50d8926551/512x512
 
 update.aplikacje_truenas_hermes_agent:
-  entity_picture: /local/hermes_agent.png
+  entity_picture: /api/image/serve/d6dc52f9c7c0e0e8eeca85fe6a482f0c/512x512
 
 calendar.workday_sensor_calendar:
   message: dzień roboczy
